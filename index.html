@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Manas Dash · simplymanas</title>
+  <meta name="description" content="Manas Dash, software architect. Articles on AI in real systems, MCP, system design and the engineering craft, plus how to reach me.">
+  <meta property="og:title" content="Manas Dash · simplymanas">
+  <meta property="og:description" content="Software architect, 21 years in the craft. Writing on AI in real systems, MCP and system design.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='6' width='6' height='22' fill='%23d91c14'/%3E%3Crect x='13' y='3' width='6' height='25' fill='%23ffd000'/%3E%3Crect x='22' y='9' width='6' height='19' fill='%2308803a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#writing">Skip to articles</a>
+
+  <header class="top">
+    <a class="handle" href="#top" aria-label="simplymanas, back to top">@simplymanas</a>
+    <div class="search">
+      <label for="q" class="vh">Search articles</label>
+      <input id="q" type="search" placeholder="Search articles" autocomplete="off" aria-describedby="q-hint">
+      <kbd id="q-hint" aria-hidden="true">/</kbd>
+    </div>
+    <nav class="nav" aria-label="Page">
+      <a href="#writing">Writing</a>
+      <a href="#about">About</a>
+      <a href="#elsewhere">Elsewhere</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="btn" id="pick" type="button">Pick one for me</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="counter" id="counter" aria-live="polite">0 of 0 read</p>
+      <h1 id="hero-title" class="hero-title">Manas Dash</h1>
+      <p class="hero-sub" id="hero-sub"></p>
+    </section>
+
+    <section class="shelf-wrap" aria-label="Bookshelf: one spine per article">
+      <div class="shelf" id="shelf"></div>
+      <p class="shelf-legend" id="shelf-legend"></p>
+    </section>
+
+    <div class="reading">
+    <div class="filters" id="filters">
+      <div class="tabs" id="tabs" role="group" aria-label="Filter by topic"></div>
+      <div class="selects">
+        <label class="select">
+          <span class="vh">For</span>
+          <select id="role" aria-label="Filter by reader"></select>
+        </label>
+        <label class="select">
+          <span class="vh">Status</span>
+          <select id="status" aria-label="Filter by status">
+            <option value="all">All articles</option>
+            <option value="unread">Unread</option>
+            <option value="read">Read</option>
+            <option value="saved">Saved</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="posts" id="writing" tabindex="-1">
+        <h2 class="vh">Articles</h2>
+        <div id="sections"></div>
+        <div class="empty" id="empty" hidden>
+          <p class="empty-title">Nothing here yet.</p>
+          <p id="empty-text"></p>
+          <button class="link" type="button" id="clear-filters">Clear search and filters</button>
+        </div>
+      </div>
+
+      <aside class="news" aria-labelledby="news-title">
+        <div class="news-inner">
+          <div class="news-head">
+            <h2 id="news-title" class="news-title"><span class="pulse" aria-hidden="true"></span>Breaking</h2>
+            <p class="news-collected" id="news-collected"></p>
+          </div>
+          <div class="ticker" id="ticker" aria-live="off">
+            <p class="ticker-meta" id="ticker-meta"></p>
+            <a class="ticker-headline" id="ticker-headline" href="#" target="_blank" rel="noopener"></a>
+            <p class="ticker-gist" id="ticker-gist"></p>
+            <div class="ticker-controls">
+              <button class="link" type="button" id="news-prev">Back</button>
+              <button class="link" type="button" id="news-pause" aria-pressed="false">Pause</button>
+              <button class="link" type="button" id="news-next">Next</button>
+              <span class="ticker-count" id="ticker-count"></span>
+            </div>
+          </div>
+          <div class="topics" id="topics" role="group" aria-label="Filter news by topic"></div>
+          <ul class="news-list" id="news-list"></ul>
+        </div>
+      </aside>
+    </div>
+    </div>
+
+    <section class="about" id="about" aria-labelledby="about-title" tabindex="-1">
+      <p class="eyebrow"><span class="dot dot-black" aria-hidden="true"></span>Who I am</p>
+      <h2 id="about-title" class="big-title">About</h2>
+      <div class="about-grid">
+        <div class="about-text" id="about-text"></div>
+        <dl class="facts" id="facts"></dl>
+      </div>
+
+      <div class="about-block">
+        <h3 class="block-title">Now</h3>
+        <ul class="plain-list" id="now"></ul>
+      </div>
+
+      <div class="about-block">
+        <h3 class="block-title">Open source</h3>
+        <ul class="projects" id="projects"></ul>
+      </div>
+
+      <div class="about-block">
+        <h3 class="block-title">Stack</h3>
+        <div class="stack" id="stack"></div>
+      </div>
+
+      <div class="about-block two-col">
+        <div>
+          <h3 class="block-title">Career guidance</h3>
+          <p class="muted">One-to-one sessions for engineers who are:</p>
+          <ul class="plain-list" id="guidance"></ul>
+        </div>
+        <div>
+          <h3 class="block-title">Consulting</h3>
+          <p class="muted">Grounded in 21 years of real delivery:</p>
+          <ul class="plain-list" id="consulting"></ul>
+        </div>
+      </div>
+      <p><a class="btn" id="book" href="#">Ask for a session</a></p>
+    </section>
+
+    <section class="elsewhere" id="elsewhere" aria-labelledby="elsewhere-title" tabindex="-1">
+      <p class="eyebrow"><span class="dot dot-yellow" aria-hidden="true"></span>Profiles</p>
+      <h2 id="elsewhere-title" class="big-title">Elsewhere</h2>
+      <ul class="profiles" id="profiles"></ul>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
+      <p class="eyebrow"><span class="dot dot-green" aria-hidden="true"></span>Reach out</p>
+      <h2 id="contact-title" class="big-title">Say hello</h2>
+      <p class="contact-lead">Career guidance, consulting, open-source collaboration, or just to talk shop.</p>
+      <p class="contact-mail"><a id="mail" href="#"></a></p>
+      <p class="contact-actions">
+        <button class="link" type="button" id="copy-mail">Copy email address</button>
+        <a class="link" href="https://www.linkedin.com/in/simplymanas-in/" target="_blank" rel="noopener">Message on LinkedIn</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-kicker">Written and curated by</p>
+    <p class="foot-handle">@simplymanas</p>
+    <p class="foot-desc">Manas Dash, software architect in Bangalore. Everything I’ve written about AI in real systems, MCP, system design and the craft, in one place. “Sharing is caring.”</p>
+    <p class="foot-note">Article summaries on this page are AI-written from the originals. Read the original for the full story. News headlines link to their sources.</p>
+    <p class="foot-actions">
+      <button class="link" type="button" id="clear-marks">Clear my marks</button>
+      <span class="muted">Your read and saved marks stay in this browser only.</span>
+    </p>
+    <p class="foot-copy muted">© <span id="year">2026</span> Manas Dash</p>
+  </footer>
+
+  <dialog class="summary" id="summary" aria-labelledby="sum-title">
+    <div class="sum-inner">
+      <div class="sum-top">
+        <p class="sum-meta" id="sum-meta"></p>
+        <button class="icon-btn" type="button" id="sum-close" aria-label="Close summary">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        </button>
+      </div>
+      <p class="sum-roles" id="sum-roles"></p>
+      <h2 class="sum-title" id="sum-title"></h2>
+      <p class="sum-why" id="sum-why"></p>
+      <p class="sum-gist" id="sum-gist"></p>
+      <div id="sum-take-wrap">
+        <h3 class="sum-h">Three takeaways</h3>
+        <ol class="sum-take" id="sum-take"></ol>
+      </div>
+      <div class="sum-ask" id="sum-ask-wrap">
+        <h3 class="sum-h">Ask your team</h3>
+        <p id="sum-ask"></p>
+      </div>
+      <div class="sum-actions">
+        <a class="btn" id="sum-open" href="#" target="_blank" rel="noopener">Read original</a>
+        <button class="link" type="button" id="sum-read"></button>
+        <button class="link" type="button" id="sum-copy">Copy</button>
+        <span class="sum-nav">
+          <button class="link" type="button" id="sum-prev">Previous</button>
+          <button class="link" type="button" id="sum-next">Next</button>
+        </span>
+      </div>
+      <p class="sum-hint muted">Use the arrow keys to step through. Esc closes.</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button class="link" type="button" id="toast-undo">Undo</button>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
