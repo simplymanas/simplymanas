@@ -3,7 +3,7 @@
   "use strict";
 
   var SITE = window.SITE, SECTIONS = window.SECTIONS, POSTS = window.POSTS,
-      ROLES = window.ROLES, NEWS = window.NEWS, ABOUT = window.ABOUT, PROFILES = window.PROFILES;
+      ROLES = window.ROLES, NEWS = window.NEWS;
 
   var $ = function (id) { return document.getElementById(id); };
   var sectionById = {};
@@ -68,7 +68,6 @@
   }
   var TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var BOOKMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" stroke="#111" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>';
-  var ARROW = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
 
   /* ---------- State ---------- */
   var state = { section: "all", role: "all", status: "all", query: "" };
@@ -97,11 +96,13 @@
   function visiblePosts() { return ordered.filter(matches); }
 
   /* ---------- Static text ---------- */
-  $("hero-sub").textContent = SITE.tagline;
-  $("year").textContent = new Date().getFullYear();
-  $("mail").textContent = SITE.email;
-  $("mail").href = "mailto:" + SITE.email;
-  $("book").href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("1:1 session");
+  $("hero-sub").textContent = "Everything I’ve written and recorded, with a short summary of each. Mark what you’ve read, save what you want to come back to.";
+
+  // writing.html?s=mcp opens on one section (used by the tags on the home page).
+  try {
+    var startSec = new URLSearchParams(window.location.search).get("s");
+    if (startSec && sectionById[startSec]) state.section = startSec;
+  } catch (e) { /* old browser: start on All */ }
 
   /* ---------- Bookshelf ---------- */
   var spineEls = {};
@@ -517,50 +518,6 @@
     setPaused(paused);
   }
 
-  /* ---------- About, profiles ---------- */
-  function buildAbout() {
-    var txt = $("about-text");
-    ABOUT.intro.forEach(function (p) { txt.appendChild(el("p", { text: p })); });
-    txt.appendChild(el("blockquote", { text: "“" + ABOUT.quote + "”" }));
-    var facts = $("facts");
-    ABOUT.facts.forEach(function (f) { facts.appendChild(el("div", null, [el("dt", { text: f.label }), el("dd", { text: f.value })])); });
-    ABOUT.now.forEach(function (n) { $("now").appendChild(el("li", { text: n })); });
-    ABOUT.guidance.forEach(function (n) { $("guidance").appendChild(el("li", { text: n })); });
-    ABOUT.consulting.forEach(function (n) { $("consulting").appendChild(el("li", { text: n })); });
-    ABOUT.projects.forEach(function (p) {
-      $("projects").appendChild(el("li", null, [
-        el("p", { class: "p-name" }, [el("a", { href: p.url, target: "_blank", rel: "noopener" }, [p.name])]),
-        el("p", { text: p.text }),
-        el("span", { class: "p-links" }, [
-          el("a", { class: "link", href: p.url, target: "_blank", rel: "noopener", "aria-label": p.name + " on GitHub", text: "GitHub" }),
-          p.site ? el("a", { class: "link", href: p.site, target: "_blank", rel: "noopener", "aria-label": p.name + " website", text: "Website" }) : null
-        ])
-      ]));
-    });
-    ABOUT.stack.forEach(function (g) {
-      $("stack").appendChild(el("div", null, [
-        el("h4", { text: g.group }),
-        el("ul", null, g.items.map(function (i) { return el("li", { text: i }); }))
-      ]));
-    });
-  }
-  var GROUP_COLOR = { work: "black", writing: "red", social: "yellow", photos: "green" };
-  function buildProfiles() {
-    var ul = $("profiles");
-    PROFILES.forEach(function (p) {
-      ul.appendChild(el("li", null, [
-        el("a", { href: p.url, target: "_blank", rel: "noopener me" }, [
-          el("span", { class: "dot dot-" + (GROUP_COLOR[p.group] || "black"), "aria-hidden": "true" }),
-          el("span", { class: "pr-name", text: p.name }),
-          el("span", { class: "pr-arrow" }, [svg(ARROW)]),
-          el("span", { class: "pr-sub", text: p.handle + " · " + p.what }),
-          p.stat ? el("span", { class: "pr-stat", text: p.stat }) : null
-        ])
-      ]));
-    });
-  }
-  $("copy-mail").addEventListener("click", function () { copyText(SITE.email, "Email address copied"); });
-
   /* ---------- Clear marks ---------- */
   $("clear-marks").addEventListener("click", function () {
     var n = Object.keys(marks.read).length + Object.keys(marks.saved).length;
@@ -576,8 +533,6 @@
   /* ---------- Boot ---------- */
   buildShelf();
   buildFilters();
-  buildAbout();
-  buildProfiles();
   buildNews();
   render();
 })();

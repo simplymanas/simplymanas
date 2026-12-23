@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>About · Manas Dash</title>
+  <meta name="description" content="About Manas Dash: software architect at Tesco Technology, Bangalore. Open source, career guidance, consulting, profiles and how to get in touch.">
+  <meta property="og:title" content="About · Manas Dash">
+  <meta property="og:description" content="Software architect, 21 years in the craft. Career guidance, consulting, and every way to reach me.">
+  <meta property="og:image" content="assets/img/deep-breath.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter+Tight:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-about">
+  <a class="skip" href="#about">Skip to content</a>
+
+  <header class="banner banner-about">
+    <div class="bar">
+      <a class="mono" href="index.html" aria-label="Manas Dash, home">MD</a>
+      <nav class="bar-nav" aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="writing.html">Writing</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="banner-center">
+      <h1 class="script">About me</h1>
+      <p class="banner-sub">Software architect · 21 years in the craft</p>
+    </div>
+    <p class="banner-credit">Photo: “Deep breath”</p>
+  </header>
+
+  <main>
+    <section class="about" id="about" aria-label="About Manas" tabindex="-1">
+      <div class="about-grid">
+        <div class="about-text" id="about-text"></div>
+        <div class="about-side">
+          <img class="about-photo" src="assets/img/portrait.jpg" alt="Manas Dash" width="200" height="200">
+          <dl class="facts" id="facts"></dl>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h2 class="block-title">Now</h2>
+        <ul class="plain-list" id="now"></ul>
+      </div>
+
+      <div class="about-block">
+        <h2 class="block-title">Open source</h2>
+        <ul class="projects" id="projects"></ul>
+      </div>
+
+      <div class="about-block">
+        <h2 class="block-title">Stack</h2>
+        <div class="stack" id="stack"></div>
+      </div>
+
+      <div class="about-block two-col">
+        <div>
+          <h2 class="block-title">Career guidance</h2>
+          <p class="muted">One-to-one sessions for engineers who are:</p>
+          <ul class="plain-list" id="guidance"></ul>
+        </div>
+        <div>
+          <h2 class="block-title">Consulting</h2>
+          <p class="muted">Grounded in 21 years of real delivery:</p>
+          <ul class="plain-list" id="consulting"></ul>
+        </div>
+      </div>
+      <p class="about-cta"><a class="btn" id="book" href="#">Ask for a session</a></p>
+    </section>
+
+    <section class="elsewhere" id="elsewhere" aria-labelledby="elsewhere-title" tabindex="-1">
+      <h2 id="elsewhere-title" class="big-title">Elsewhere</h2>
+      <ul class="profiles" id="profiles"></ul>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
+      <h2 id="contact-title" class="big-title">Say hello</h2>
+      <p class="contact-lead">Career guidance, consulting, open-source collaboration, or just to talk shop.</p>
+      <p class="contact-mail"><a id="mail" href="#"></a></p>
+      <p class="contact-actions">
+        <button class="link" type="button" id="copy-mail">Copy email address</button>
+        <a class="link" href="https://www.linkedin.com/in/simplymanas-in/" target="_blank" rel="noopener">Message on LinkedIn</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <ul class="foot-icons" id="foot-icons"></ul>
+    <p class="foot-line"><span class="script foot-sign">Manas Dash</span> <span aria-hidden="true">·</span> © <span class="year">2026</span> <span aria-hidden="true">·</span> simplymanas.in</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/about.js"></script>
+</body>
+</html>
