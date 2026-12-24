@@ -1,10 +1,11 @@
 {
   "name": "simplymanas-site",
   "private": true,
-  "description": "Personal site of Manas Dash. Plain HTML, CSS and JS; Playwright is only for the pre-render step.",
+  "description": "Personal site of Manas Dash. Plain HTML, CSS and JS; Playwright is only for build tools and tests.",
   "scripts": {
     "prerender": "node tools/prerender.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "share-card": "node tools/share-card.js"
   },
   "devDependencies": {
     "playwright": "1.56.1"
