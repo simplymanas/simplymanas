@@ -22,7 +22,7 @@ window.SITE = {
   // GoatCounter site code for visitor counts (no cookies). Sign up free at
   // https://www.goatcounter.com, choose a code, and put it here, e.g. "simplymanas".
   // Leave empty to turn analytics off.
-  goatcounter: "",
+  goatcounter: "simplymanas",
   // New posts on these feeds are added to the site by tools/prerender.js (weekly, and on
   // every push), into assets/js/posts-auto.js. Only posts published on or after `since`
   // are picked up. To curate one (section, summary, takeaways), copy it into POSTS below;
