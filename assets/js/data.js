@@ -18,7 +18,21 @@ window.SITE = {
   email: "simplymanas@gmail.com",
   updated: "2026-12-24",
   // Three pieces to lead with on the home page.
-  flagship: ["harness-engineering", "mcp-78-servers", "how-upi-works"]
+  flagship: ["harness-engineering", "mcp-78-servers", "how-upi-works"],
+  // GoatCounter site code for visitor counts (no cookies). Sign up free at
+  // https://www.goatcounter.com, choose a code, and put it here, e.g. "simplymanas".
+  // Leave empty to turn analytics off.
+  goatcounter: "",
+  // New posts on these feeds are added to the site by tools/prerender.js (weekly, and on
+  // every push), into assets/js/posts-auto.js. Only posts published on or after `since`
+  // are picked up. To curate one (section, summary, takeaways), copy it into POSTS below;
+  // to hide one, put its URL in `ignore`.
+  autoImport: {
+    devto: "simplymanas",           // https://dev.to/simplymanas
+    medium: "simplymanas",          // https://medium.com/simplymanas (publication)
+    since: "2026-12-24",
+    ignore: []
+  }
 };
 
 window.SECTIONS = [

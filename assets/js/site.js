@@ -317,10 +317,36 @@
   // and slow connections. Clear them so the scripts render live content in their place.
   Array.prototype.forEach.call(document.querySelectorAll("[data-pre]"), function (n) { n.textContent = ""; });
   Array.prototype.forEach.call(document.querySelectorAll(".year"), function (n) { n.textContent = new Date().getFullYear(); });
+  /* ---------- Analytics: GoatCounter, no cookies. Off until SITE.goatcounter is set. ---------- */
+  function analytics() {
+    var code = window.SITE.goatcounter;
+    // Only on the live site, so local runs, tests and the pre-render job are never counted.
+    if (!code || location.hostname !== new URL(window.SITE.url).hostname) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+    document.head.appendChild(s);
+    // Count email links (named by their subject) and links to other sites as events.
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || !window.goatcounter || !window.goatcounter.count) return;
+      var href = a.getAttribute("href"), name;
+      if (href.indexOf("mailto:") === 0) {
+        var m = /[?&]subject=([^&]*)/.exec(href);
+        name = "email: " + (m ? decodeURIComponent(m[1]) : "no subject");
+      } else if (/^https?:/.test(href) && a.hostname !== location.hostname) {
+        name = "out: " + a.hostname;
+      } else return;
+      window.goatcounter.count({ path: name, title: (a.textContent || "").trim().slice(0, 80), event: true });
+    });
+  }
+
   buildBar();
   buildDrawer();
   buildFooter();
   loadQuote();
+  analytics();
   Array.prototype.forEach.call(document.querySelectorAll("[data-open-menu]"), function (b) { b.addEventListener("click", openDrawer); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-slider]"), function (h) { slider(h, window.PHOTOS); });
 

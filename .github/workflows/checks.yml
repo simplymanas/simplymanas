@@ -1,6 +1,7 @@
 name: Site checks
 
-# Metadata, internal links and pre-rendered content. See tools/check.js.
+# Metadata, internal links and pre-rendered content (tools/check.js), then the
+# browser tests (tests/run.js) at three screen sizes and without JavaScript.
 on:
   pull_request:
   push:
@@ -15,3 +16,15 @@ jobs:
         with:
           node-version: 22
       - run: node tools/check.js
+
+  test:
+    runs-on: ubuntu-24.04   # Playwright 1.56 does not support 26.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
