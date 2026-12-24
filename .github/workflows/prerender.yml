@@ -1,0 +1,40 @@
+name: Pre-render pages
+
+# Copies script-rendered content into the HTML so crawlers see it.
+# See tools/prerender.js.
+on:
+  push:
+    branches: [master]
+    paths: ["assets/js/data.js", "assets/js/site.js", "assets/js/home.js", "assets/js/pages.js", "assets/js/app.js", "*.html", "tools/**"]
+  schedule:
+    - cron: "0 3 * * 1"   # Mondays: refresh star counts and the npm version
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prerender
+  cancel-in-progress: true
+
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run prerender
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit the snapshot if it changed
+        run: |
+          if git diff --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Pre-render pages"
+          git push
