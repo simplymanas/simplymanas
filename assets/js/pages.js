@@ -1,0 +1,181 @@
+/* Inner pages: Work, Blog, Open source, Consulting, Storytelling, About. Content comes from data.js. */
+(function () {
+  "use strict";
+  var S = window.Site, el = S.el, icon = S.icon, svgPath = S.svgPath, longDate = S.longDate;
+  var page = document.body.getAttribute("data-page");
+  var $ = function (id) { return document.getElementById(id); };
+  var ARROW = "M7 17L17 7M9 7h8v8";
+
+  function list(items, cls) { return el("ul", { class: cls || "plain-list" }, items.map(function (t) { return el("li", { text: t }); })); }
+  function more(href, text, ext) {
+    return el("a", { class: "more", href: href, target: ext ? "_blank" : null, rel: ext ? "noopener" : null }, [text + " ", el("span", { "aria-hidden": "true", text: "→" })]);
+  }
+  function toast(text) {
+    var t = $("toast");
+    if (!t) return;
+    $("toast-text").textContent = text;
+    t.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { t.hidden = true; }, 3500);
+  }
+
+  /* ---------- Work ---------- */
+  function work() {
+    var A = window.ABOUT;
+    $("work-intro").appendChild(el("p", { class: "lead", text: A.intro[0] }));
+    $("work-intro").appendChild(el("p", { text: A.intro[1] }));
+    $("work-intro").appendChild(el("p", { text: A.intro[2] }));
+    A.facts.forEach(function (f) { $("facts").appendChild(el("div", null, [el("dt", { text: f.label }), el("dd", { text: f.value })])); });
+    $("focus").appendChild(list(A.focus));
+    $("now").appendChild(list(A.now));
+    A.stack.forEach(function (g) {
+      $("stack").appendChild(el("div", null, [el("h3", { text: g.group }), el("ul", null, g.items.map(function (i) { return el("li", { text: i }); }))]));
+    });
+    $("ask").appendChild(list(A.askMeAbout));
+    $("collab").appendChild(list(A.collaborate));
+  }
+
+  /* ---------- Blog: everything, newest first, by year ---------- */
+  function blog() {
+    var secById = {};
+    window.SECTIONS.forEach(function (s) { secById[s.id] = s; });
+    var posts = window.POSTS.map(function (p, i) { return { p: p, i: i }; })
+      .sort(function (a, b) { return b.p.date.localeCompare(a.p.date) || a.i - b.i; }).map(function (x) { return x.p; });
+    var host = $("blog-list"), year = null;
+    $("blog-count").textContent = posts.length + " pieces since " + posts[posts.length - 1].date.slice(0, 4);
+    posts.forEach(function (p) {
+      var y = p.date.slice(0, 4);
+      if (y !== year) { year = y; host.appendChild(el("h2", { class: "year-head", text: y })); }
+      var s = secById[p.section], verb = p.source === "YouTube" ? "Watch" : "Read";
+      host.appendChild(el("article", { class: "entry" }, [
+        el("p", { class: "entry-date" }, [el("time", { datetime: p.date, text: longDate(p.date) })]),
+        el("div", { class: "entry-body" }, [
+          el("h3", { class: "entry-title" }, [el("a", { href: p.url, target: "_blank", rel: "noopener" }, [p.title])]),
+          el("p", { class: "entry-tags" }, [el("a", { class: "tag", href: "collection.html?s=" + s.id, text: s.name }), el("span", { class: "entry-src", text: "on " + p.source })]),
+          el("p", { class: "entry-why", text: p.why }),
+          el("a", { class: "more", href: p.url, target: "_blank", rel: "noopener", "aria-label": verb + " “" + p.title + "” on " + p.source }, [verb + " more ", el("span", { "aria-hidden": "true", text: "→" })])
+        ])
+      ]));
+    });
+  }
+
+  /* ---------- Open source ---------- */
+  function opensource() {
+    var host = $("projects");
+    window.PROJECTS.forEach(function (p) {
+      var gh = "https://github.com/simplymanas/" + p.repo;
+      var star = el("span", { class: "stars", "data-repo": p.repo, title: "GitHub stars" }, [svgPath("M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z", 16), el("span", { class: "n", text: String(p.stars) })]);
+      host.appendChild(el("article", { class: "proj" + (p.featured ? " is-featured" : "") }, [
+        el("div", { class: "proj-top" }, [
+          el("h2", { class: "proj-name" }, [el("a", { href: gh, target: "_blank", rel: "noopener" }, [p.name])]),
+          star
+        ]),
+        el("p", { class: "proj-text", text: p.text }),
+        p.extra ? el("p", { class: "proj-cmd" }, [el("code", { text: p.extra })]) : null,
+        el("p", { class: "proj-links" }, [
+          more(gh, "GitHub", true),
+          p.site ? more(p.site, "Website", true) : null
+        ])
+      ]));
+    });
+    // Live star counts; keep the saved numbers if GitHub can't be reached.
+    window.PROJECTS.forEach(function (p) {
+      if (!window.fetch) return;
+      fetch("https://api.github.com/repos/simplymanas/" + p.repo, { headers: { Accept: "application/vnd.github+json" } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || typeof j.stargazers_count !== "number") return;
+          var n = document.querySelector('.stars[data-repo="' + p.repo + '"] .n');
+          if (n) n.textContent = String(j.stargazers_count);
+        }).catch(function () {});
+    });
+  }
+
+  /* ---------- Consulting ---------- */
+  function consulting() {
+    var host = $("offers"), nav = $("offer-nav");
+    window.CONSULTING.forEach(function (o) {
+      nav.appendChild(el("li", null, [el("a", { href: "#" + o.id }, [el("span", { class: "dot dot-" + o.color, "aria-hidden": "true" }), o.name])]));
+      host.appendChild(el("section", { class: "offer", id: o.id, "aria-labelledby": "h-" + o.id, tabindex: "-1" }, [
+        el("div", { class: "offer-head" }, [
+          el("span", { class: "dot dot-" + o.color, "aria-hidden": "true" }),
+          el("h2", { class: "offer-name", id: "h-" + o.id, text: o.name })
+        ]),
+        el("p", { class: "offer-lead", text: o.lead }),
+        list(o.items),
+        el("p", { class: "offer-cta" }, [
+          el("a", { class: "btn", href: "mailto:" + window.SITE.email + "?subject=" + encodeURIComponent(o.name + " enquiry") }, ["Ask about " + o.name.toLowerCase()])
+        ])
+      ]));
+    });
+    $("ask").appendChild(list(window.ABOUT.askMeAbout));
+  }
+
+  /* ---------- Storytelling ---------- */
+  function storytelling() {
+    var ST = window.STORIES;
+    $("tt-text").textContent = ST.techTales.text;
+    $("tt-link").href = ST.techTales.url;
+    ST.techTales.episodes.forEach(function (e) {
+      $("tt-episodes").appendChild(el("article", { class: "episode" }, [
+        el("p", { class: "ep-no", text: "Episode " + e.n + (e.date ? " · " + longDate(e.date) : "") }),
+        el("h3", { class: "ep-title" }, [el("a", { href: e.url, target: "_blank", rel: "noopener" }, [e.title])]),
+        el("p", { class: "muted", text: e.text }),
+        more(e.url, "Read the script", true)
+      ]));
+    });
+    $("bb-text").textContent = ST.backToBasics.text;
+    $("bb-link").href = ST.backToBasics.url;
+    ST.backToBasics.episodes.forEach(function (e) {
+      $("bb-episodes").appendChild(el("article", { class: "bb-episode" }, [
+        el("a", { class: "bb-img", href: e.img, target: "_blank", rel: "noopener", "aria-label": "Open Episode " + e.n + " full size" }, [
+          el("img", { src: e.img, alt: "Back to Basics Episode " + e.n + ": " + e.title + ", an illustrated one-page guide", loading: "lazy", width: "820", height: "1230" })
+        ]),
+        el("div", null, [
+          el("p", { class: "ep-no", text: "Episode " + e.n }),
+          el("h3", { class: "ep-title", text: e.title }),
+          el("p", { class: "muted", text: e.text }),
+          more(e.url, "See it on GitHub", true)
+        ])
+      ]));
+    });
+    ST.videos.forEach(function (v) {
+      var url = "https://www.youtube.com/watch?v=" + v.id;
+      $("videos").appendChild(el("li", null, [
+        el("a", { class: "video", href: url, target: "_blank", rel: "noopener" }, [
+          el("span", { class: "v-thumb" }, [
+            el("img", { src: "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg", alt: "", loading: "lazy", width: "480", height: "360" }),
+            el("span", { class: "v-play", "aria-hidden": "true" }, [icon("youtube", 34)])
+          ]),
+          el("span", { class: "v-kind", text: v.kind + " · " + longDate(v.date) }),
+          el("span", { class: "v-title", text: v.title })
+        ])
+      ]));
+    });
+    var byId = {};
+    window.POSTS.forEach(function (p) { byId[p.id] = p; });
+    ST.mindMaps.posts.forEach(function (id) {
+      var p = byId[id];
+      if (p) $("mm-list").appendChild(el("li", null, [el("a", { href: p.url, target: "_blank", rel: "noopener", text: p.title }), el("span", { class: "muted", text: " · dev.to, " + p.date.slice(0, 4) })]));
+    });
+    $("mm-list").appendChild(el("li", null, [el("a", { href: ST.mindMaps.url, target: "_blank", rel: "noopener", text: "All my mind maps on GitHub" }), el("span", { class: "muted", text: " · SOLID, software design and more" })]));
+  }
+
+  /* ---------- About ---------- */
+  function about() {
+    var A = window.ABOUT;
+    A.intro.forEach(function (p) { $("about-text").appendChild(el("p", { text: p })); });
+    $("about-text").appendChild(el("blockquote", { text: "“" + A.quote + "”" }));
+    A.facts.forEach(function (f) { $("facts").appendChild(el("div", null, [el("dt", { text: f.label }), el("dd", { text: f.value })])); });
+    $("beyond").appendChild(list(A.beyond));
+    $("mail").textContent = window.SITE.email;
+    $("mail").href = "mailto:" + window.SITE.email;
+    $("copy-mail").addEventListener("click", function () {
+      S.copyText(window.SITE.email, function (ok) { toast(ok ? "Email address copied" : "Couldn’t copy. Select the address and copy it by hand."); });
+    });
+    $("open-elsewhere").addEventListener("click", function () { S.openDrawer(); });
+  }
+
+  var run = { work: work, blog: blog, opensource: opensource, consulting: consulting, storytelling: storytelling, about: about }[page];
+  if (run) run();
+})();

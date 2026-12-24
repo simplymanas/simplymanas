@@ -7,48 +7,56 @@
   <title>Manas Dash</title>
   <meta name="description" content="Manas Dash, software architect in Bangalore. Writing on AI in real systems, MCP, system design and the engineering craft.">
   <meta property="og:title" content="Manas Dash">
-  <meta property="og:description" content="Software architect, 21 years in the craft. Writing on AI in real systems, MCP and system design.">
+  <meta property="og:description" content="Manas Dash, software architect in Bangalore. Writing on AI in real systems, MCP, system design and the engineering craft.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/sunset.jpg">
+  <meta property="og:image" content="assets/img/avatar.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/avatar-256.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter+Tight:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
-<body class="page-home">
-  <a class="skip" href="#latest">Skip to latest writing</a>
+<body class="page-home" data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="banner banner-home">
-    <div class="bar">
-      <a class="mono" href="index.html" aria-label="Manas Dash, home">MD</a>
-      <nav class="bar-nav" aria-label="Site">
-        <a href="writing.html">Writing</a>
-        <a href="about.html">About</a>
-        <a href="about.html#contact">Contact</a>
-      </nav>
-    </div>
+    <div class="bar" id="bar"></div>
     <div class="banner-center">
       <h1 class="script">Manas Dash</h1>
-      <p class="banner-sub">Software architect · Bangalore</p>
+      <p class="banner-sub">Software architect&nbsp;· Bangalore</p>
+      <div class="quote-slot banner-quote" aria-live="polite"></div>
     </div>
     <p class="banner-credit">Photo: “Sunset near Lake” by Manas Dash</p>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hello" aria-label="Introduction">
-      <img class="hello-photo" src="assets/img/portrait.jpg" alt="Manas Dash" width="96" height="96">
+      <img class="hello-photo" src="assets/img/avatar.jpg" alt="Illustrated portrait of Manas Dash at a laptop" width="160" height="160">
       <div>
         <p class="hello-lead">Hi, I’m Manas. I’ve been building software for 21 years, and these days I work on putting AI into real systems at Tesco Technology.</p>
-        <p class="hello-text">I write about AI in production, the Model Context Protocol, system design, and the habits that make good engineers. I also build <a href="https://github.com/simplymanas/mcp-master-tester" target="_blank" rel="noopener">MCP Master Tester</a> in my own time.</p>
+        <p class="hello-text">I write about AI in production, the Model Context Protocol, system design, and the habits that make good engineers. I also build <a href="opensource.html">open-source tools</a>, draw <a href="storytelling.html">tech stories</a>, and help engineers grow through <a href="consulting.html">guidance, training and talks</a>.</p>
         <p class="hello-links"><a class="more" href="about.html">More about me <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
-    <section class="latest" id="latest" aria-labelledby="latest-title" tabindex="-1">
-      <h2 class="latest-title" id="latest-title">Latest writing</h2>
+    <section class="explore" aria-labelledby="explore-title">
+      <h2 class="kicker" id="explore-title">Explore</h2>
+      <ul class="explore-list" id="explore"></ul>
+    </section>
+
+    <section class="lens" aria-labelledby="lens-title">
+      <div class="lens-head">
+        <h2 class="kicker" id="lens-title">Through my lens</h2>
+        <p class="lens-links"><a class="more" href="https://unsplash.com/@simplymanas" target="_blank" rel="noopener">Unsplash <span aria-hidden="true">→</span></a> <a class="more" href="https://500px.com/simplymanas" target="_blank" rel="noopener">500px <span aria-hidden="true">→</span></a></p>
+      </div>
+      <div data-slider></div>
+    </section>
+
+    <section class="latest" id="latest" aria-labelledby="latest-title">
+      <h2 class="kicker" id="latest-title">Latest writing</h2>
       <div id="entries"></div>
-      <p class="all-link"><a class="more" href="writing.html" id="all-link">All writing <span aria-hidden="true">→</span></a></p>
+      <p class="all-link"><a class="more" href="blog.html" id="all-link">All writing <span aria-hidden="true">→</span></a></p>
     </section>
   </main>
 
@@ -57,9 +65,9 @@
     <p class="foot-line"><span class="script foot-sign">Manas Dash</span> <span aria-hidden="true">·</span> © <span class="year">2026</span> <span aria-hidden="true">·</span> simplymanas.in</p>
   </footer>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/icons.js"></script>
-  <script src="assets/js/site.js"></script>
-  <script src="assets/js/home.js"></script>
+  <script src="assets/js/data.js?v=4"></script>
+  <script src="assets/js/icons.js?v=4"></script>
+  <script src="assets/js/site.js?v=4"></script>
+  <script src="assets/js/home.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>My collection · Manas Dash</title>
+  <meta name="description" content="Every article and video by Manas Dash in one collection, with summaries, takeaways and a bookshelf to track what you've read.">
+  <meta property="og:title" content="My collection · Manas Dash">
+  <meta property="og:description" content="AI in real systems, MCP, system design and the craft: 23 articles and videos with summaries.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/avatar.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/avatar-256.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter+Tight:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+</head>
+<body class="page-collection" data-page="collection">
+  <a class="skip" href="#writing">Skip to articles</a>
+
+  <header class="banner banner-collection">
+    <div class="bar" id="bar"></div>
+    <div class="banner-center">
+      <h1 class="script">My collection</h1>
+      <p class="banner-sub">AI in real systems&nbsp;· MCP&nbsp;· System design&nbsp;· The craft</p>
+    </div>
+    <p class="banner-credit">Photo: “Sunset near Lake” by Manas Dash</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <label for="q" class="vh">Search the collection</label>
+      <input id="q" type="search" placeholder="Search the collection" autocomplete="off" aria-describedby="q-hint">
+      <kbd id="q-hint" aria-hidden="true">/</kbd>
+    </div>
+    <button class="btn" id="pick" type="button">Pick one for me</button>
+  </div>
+
+  <main id="top">
+    <section class="intro" aria-label="Reading progress">
+      <p class="counter" id="counter" aria-live="polite">0 of 0 read</p>
+      <p class="intro-sub" id="hero-sub"></p>
+    </section>
+
+    <section class="shelf-wrap" aria-label="Bookshelf: one spine per article">
+      <div class="shelf" id="shelf"></div>
+      <p class="shelf-legend" id="shelf-legend"></p>
+    </section>
+
+    <div class="reading">
+      <div class="filters" id="filters">
+        <div class="tabs" id="tabs" role="group" aria-label="Filter by topic"></div>
+        <div class="selects">
+          <label class="select">
+            <span class="vh">For</span>
+            <select id="role" aria-label="Filter by reader"></select>
+          </label>
+          <label class="select">
+            <span class="vh">Status</span>
+            <select id="status" aria-label="Filter by status">
+              <option value="all">All articles</option>
+              <option value="unread">Unread</option>
+              <option value="read">Read</option>
+              <option value="saved">Saved</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="posts" id="writing" tabindex="-1">
+          <h2 class="vh">Articles</h2>
+          <div id="sections"></div>
+          <div class="empty" id="empty" hidden>
+            <p class="empty-title">Nothing here yet.</p>
+            <p id="empty-text"></p>
+            <button class="link" type="button" id="clear-filters">Clear search and filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="quote-slot foot-quote" aria-live="polite"></div>
+    <p class="foot-note">Article summaries in this collection are AI-written from the originals; read the original for the full story. Your read and saved marks stay in this browser only.
+      <button class="link" type="button" id="clear-marks">Clear my marks</button></p>
+    <ul class="foot-icons" id="foot-icons"></ul>
+    <p class="foot-line"><span class="script foot-sign">Manas Dash</span> <span aria-hidden="true">·</span> © <span class="year">2026</span> <span aria-hidden="true">·</span> simplymanas.in</p>
+  </footer>
+
+  <dialog class="summary" id="summary" aria-labelledby="sum-title">
+    <div class="sum-inner">
+      <div class="sum-top">
+        <p class="sum-meta" id="sum-meta"></p>
+        <button class="icon-btn" type="button" id="sum-close" aria-label="Close summary">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        </button>
+      </div>
+      <p class="sum-roles" id="sum-roles"></p>
+      <h2 class="sum-title" id="sum-title"></h2>
+      <p class="sum-why" id="sum-why"></p>
+      <p class="sum-gist" id="sum-gist"></p>
+      <div id="sum-take-wrap">
+        <h3 class="sum-h">Three takeaways</h3>
+        <ol class="sum-take" id="sum-take"></ol>
+      </div>
+      <div class="sum-ask" id="sum-ask-wrap">
+        <h3 class="sum-h">Ask your team</h3>
+        <p id="sum-ask"></p>
+      </div>
+      <div class="sum-actions">
+        <a class="btn" id="sum-open" href="#" target="_blank" rel="noopener">Read original</a>
+        <button class="link" type="button" id="sum-read"></button>
+        <button class="link" type="button" id="sum-copy">Copy</button>
+        <span class="sum-nav">
+          <button class="link" type="button" id="sum-prev">Previous</button>
+          <button class="link" type="button" id="sum-next">Next</button>
+        </span>
+      </div>
+      <p class="sum-hint muted">Use the arrow keys to step through. Esc closes.</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button class="link" type="button" id="toast-undo">Undo</button>
+  </div>
+
+  <script src="assets/js/data.js?v=4"></script>
+  <script src="assets/js/icons.js?v=4"></script>
+  <script src="assets/js/site.js?v=4"></script>
+  <script src="assets/js/app.js?v=4"></script>
+</body>
+</html>
