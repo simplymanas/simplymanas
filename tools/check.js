@@ -4,7 +4,8 @@
   No dependencies: plain Node reading the HTML files.
 
   For every page it checks:
-    - a title and a meta description, each unique across the site
+    - a title and a meta description, each unique across the site;
+      descriptions 100–160 characters, og:description 100–200 (link previews)
     - a canonical URL on the site's base URL, matching og:url
     - an absolute og:image that exists in the repo, and a twitter:card
     - exactly one <h1>
@@ -47,6 +48,7 @@ for (const file of pages) {
   const canonical = attr(html, /<link rel="canonical" href="([^"]*)"/);
   const ogUrl = attr(html, /<meta property="og:url" content="([^"]*)"/);
   const ogImage = attr(html, /<meta property="og:image" content="([^"]*)"/);
+  const ogDesc = attr(html, /<meta property="og:description" content="([^"]*)"/);
   const expected = BASE + (file === "index.html" ? "" : file);
 
   if (!title) fail(file, "missing <title>");
@@ -54,6 +56,7 @@ for (const file of pages) {
   else titles[title] = file;
 
   if (!desc) fail(file, "missing meta description");
+  else if (desc.length < 100 || desc.length > 160) fail(file, `description is ${desc.length} characters; keep it 100–160 (LinkedIn wants 100+, Google shows about 160)`);
   else if (descriptions[desc]) fail(file, `description also used by ${descriptions[desc]}`);
   else descriptions[desc] = file;
 
@@ -62,6 +65,8 @@ for (const file of pages) {
   if (!ogImage.startsWith(BASE)) fail(file, `og:image must be an absolute URL on ${BASE}`);
   else if (!exists(ogImage.slice(BASE.length))) fail(file, `og:image file not found: ${ogImage}`);
   if (!/<meta name="twitter:card" content="[^"]+"/.test(html)) fail(file, "missing twitter:card");
+  if (!ogDesc) fail(file, "missing og:description");
+  else if (ogDesc.length < 100 || ogDesc.length > 200) fail(file, `og:description is ${ogDesc.length} characters; keep it 100–200 for LinkedIn and other link previews`);
 
   const h1s = (html.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) fail(file, `expected one <h1>, found ${h1s}`);
