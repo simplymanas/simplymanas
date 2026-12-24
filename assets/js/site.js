@@ -183,10 +183,12 @@
     return fetchJSON(QUOTE_URL, 4000).then(function (j) {
       var q = j && j.quote;
       if (!q || !q.content || !q.author) throw new Error("empty");
-      var text = String(q.content).trim(), tags = (q.tags || []).map(function (t) { return t.name; });
+      var nfc = function (v) { v = String(v || "").trim(); return v.normalize ? v.normalize("NFC") : v; };
+      var text = nfc(q.content), author = nfc(q.author.name), tags = (q.tags || []).map(function (t) { return t.name; });
+      var broken = /â€|Ã|�|[\u0300-\u036f\u00a8]/;
       // Skip off-topic tags, garbled text and anything too long for the banner.
-      if (tags.some(function (t) { return QUOTE_SKIP.test(t); }) || /â€|Ã|�/.test(text) || text.length > 180) throw new Error("skip");
-      return { text: text, author: q.author.name };
+      if (tags.some(function (t) { return QUOTE_SKIP.test(t); }) || broken.test(text) || broken.test(author) || text.length > 180) throw new Error("skip");
+      return { text: text, author: author };
     }).catch(function () { return getQuote(tries - 1); });
   }
   function loadQuote() {
