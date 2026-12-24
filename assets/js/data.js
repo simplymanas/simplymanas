@@ -1,5 +1,5 @@
 /*
-  All content for simplymanas.in lives in this file.
+  All content for the site lives in this file.
   Edit here; app.js only renders it.
 
   Posts: every title, URL and date below was checked against the original page
@@ -12,10 +12,13 @@
 window.SITE = {
   name: "Manas Dash",
   handle: "@simplymanas",
-  domain: "simplymanas.in",
+  url: "https://simplymanas.github.io/simplymanas/",
   tagline:
     "Software architect, 21 years in the craft. I write about AI in real systems, MCP, system design and the habits that make good engineers.",
-  email: "simplymanas@gmail.com"
+  email: "simplymanas@gmail.com",
+  updated: "2026-12-24",
+  // Three pieces to lead with on the home page.
+  flagship: ["harness-engineering", "mcp-78-servers", "how-upi-works"]
 };
 
 window.SECTIONS = [
@@ -348,7 +351,11 @@ window.POSTS = [
     roles: ["engineer", "senior"],
     why: "Caching on one page, as a mind map from my notes.",
     gist: "A single downloadable mind map of caching, drawn from my own notes. Download it and zoom in on a branch to read it.",
-    takeaways: [],
+    takeaways: [
+      "Caching trades space for time. Pick an access pattern on purpose: write-through, write-around or write-back.",
+      "LRU eviction is a hash table plus a doubly linked list; it ignores how often a key is used, which a count-min sketch can fix.",
+      "RAM is lost on restart, so plan for snapshots, replicas and consistent hashing from the start."
+    ],
     ask: "Where do we cache today, and who decides when it goes stale?"
   },
 
@@ -440,7 +447,11 @@ window.POSTS = [
     roles: ["engineer"],
     why: "Spring notes as a mind map, because notes you enjoy rereading actually get reread.",
     gist: "A one-page mind map of the Spring Framework, from a note-taking experiment: notes drawn as mind maps are easier to come back to.",
-    takeaways: [],
+    takeaways: [
+      "Dependency injection is the core idea: the container creates your objects and wires what they depend on.",
+      "The annotations fall into families: context configuration, stereotypes, Spring MVC, transactions and REST.",
+      "Spring Boot adds auto-configuration, starter projects, an embedded server and Actuator for production checks."
+    ],
     ask: "How do we keep notes that we actually read again?"
   },
   {
@@ -466,30 +477,30 @@ window.POSTS = [
 
 /* Site menu. The first six appear in the top bar on wide screens; all appear in the side menu. */
 window.NAV = [
-  { id: "work", name: "Work", href: "work.html", blurb: "What I do at Tesco Technology, and how I think about architecture." },
-  { id: "blog", name: "Blog", href: "blog.html", blurb: "Everything I’ve published, newest first." },
-  { id: "collection", name: "My collection", href: "collection.html", blurb: "The bookshelf: every article with a summary, to read and track." },
-  { id: "opensource", name: "Open source", href: "opensource.html", blurb: "MCP Master Tester, mind maps and other things I build in the open." },
-  { id: "consulting", name: "Consulting", href: "consulting.html", blurb: "Career guidance, training, talks, interview bootcamps and consulting." },
-  { id: "storytelling", name: "Storytelling", href: "storytelling.html", blurb: "Tech Tales comics, Back to Basics visuals, videos and photos." }
+  { id: "work", name: "Work", href: "work.html", top: true, blurb: "What I do, how I think about architecture, and a case study." },
+  { id: "blog", name: "Writing", href: "blog.html", top: true, blurb: "Articles and videos, newest first." },
+  { id: "collection", name: "My collection", href: "collection.html", blurb: "Every piece with a summary, to read and keep track of." },
+  { id: "opensource", name: "Open source", href: "opensource.html", top: true, blurb: "MCP Master Tester and the other tools I build in the open." },
+  { id: "consulting", name: "Work with me", href: "consulting.html", top: true, blurb: "Mentoring, interview bootcamps, training, talks and consulting." },
+  { id: "storytelling", name: "Storytelling", href: "storytelling.html", blurb: "Tech Tales comics, Back to Basics visuals, videos and photos." },
+  { id: "about", name: "About", href: "about.html", top: true, blurb: "My story, life beyond work, and how to reach me." },
+  { id: "contact", name: "Contact", href: "about.html#contact", top: true }
 ];
 window.NAV_EXTRA = [
-  { id: "home", name: "Home", href: "index.html" },
-  { id: "about", name: "About", href: "about.html" },
-  { id: "contact", name: "Contact", href: "about.html#contact" }
+  { id: "home", name: "Home", href: "index.html" }
 ];
 
 /* Photo slider: my own photos from 500px.com/simplymanas (camera watermarks cropped). */
 window.PHOTOS = [
-  { src: "assets/img/photos/sunset.jpg", title: "Sunset near Lake", url: "https://500px.com/photo/rypIArlE14Q" },
-  { src: "assets/img/photos/deep-breath.jpg", title: "Deep breath", url: "https://500px.com/photo/l2LnmUETIkO" },
-  { src: "assets/img/photos/white-for-me.jpg", title: "White for me", url: "https://500px.com/photo/0cqSPeZwdfJ" },
-  { src: "assets/img/photos/colors.jpg", title: "Colors", url: "https://500px.com/photo/BkQyQHIC3a4" },
-  { src: "assets/img/photos/tesco-bengaluru.jpg", title: "Tesco Bengaluru", url: "https://500px.com/photo/DrmQOPa3hTF" },
-  { src: "assets/img/photos/cloud.jpg", title: "Cloud", url: "https://500px.com/photo/58HKC58qqAQ" },
-  { src: "assets/img/photos/flowers.jpg", title: "Flowers", url: "https://500px.com/photo/zwyJ09ASHuy" },
-  { src: "assets/img/photos/imperial.jpg", title: "Imperial", url: "https://500px.com/photo/vScIoZRvr8h" },
-  { src: "assets/img/photos/horse.jpg", title: "Untitled", url: "https://500px.com/photo/nUBJlApVHNv" }
+  { src: "assets/img/photos/sunset.webp", title: "Sunset near Lake", url: "https://500px.com/photo/rypIArlE14Q" },
+  { src: "assets/img/photos/deep-breath.webp", title: "Deep breath", url: "https://500px.com/photo/l2LnmUETIkO" },
+  { src: "assets/img/photos/white-for-me.webp", title: "White for me", url: "https://500px.com/photo/0cqSPeZwdfJ" },
+  { src: "assets/img/photos/colors.webp", title: "Colors", url: "https://500px.com/photo/BkQyQHIC3a4" },
+  { src: "assets/img/photos/tesco-bengaluru.webp", title: "Tesco Bengaluru", url: "https://500px.com/photo/DrmQOPa3hTF" },
+  { src: "assets/img/photos/cloud.webp", title: "Cloud", url: "https://500px.com/photo/58HKC58qqAQ" },
+  { src: "assets/img/photos/flowers.webp", title: "Flowers", url: "https://500px.com/photo/zwyJ09ASHuy" },
+  { src: "assets/img/photos/imperial.webp", title: "Imperial", url: "https://500px.com/photo/vScIoZRvr8h" },
+  { src: "assets/img/photos/horse.webp", title: "Untitled", url: "https://500px.com/photo/nUBJlApVHNv" }
 ];
 
 /* About me. Facts come from the GitHub profile README and about.me. */
@@ -536,7 +547,16 @@ window.ABOUT = {
 /* Open source. `stars` is the count on 23 Dec 2026; the page fetches live counts from GitHub when it can. */
 window.PROJECTS = [
   { repo: "mcp-master-tester", name: "MCP Master Tester", featured: true, stars: 7, site: "https://simplymanas.github.io/mcp-master-tester/",
-    text: "Test any MCP server: a local web UI to run its tools, plus lint with a token budget, a smoke test, a breaking-change diff, tool-selection evals and a registry check for CI. One npx command, two dependencies.",
+    npm: "mcp-master-tester", video: "https://www.youtube.com/watch?v=wU5H3hoSfCc", caseStudy: "work.html#case-mcp",
+    img: "assets/img/mcp-master-tester-900.webp", imgLarge: "assets/img/mcp-master-tester.webp",
+    imgAlt: "MCP Master Tester connected to the MCP reference server: the tool list, a form for the echo tool, its result and the live protocol log",
+    tagline: "Test any MCP server. Inspect tools, validate behaviour and catch problems before integration.",
+    text: "A local web UI to run any MCP server’s tools, plus lint with a token budget, a smoke test, a breaking-change diff, tool-selection evals and a registry check for CI.",
+    points: [
+      "Every tool gets a form built from its schema, and every JSON-RPC message is shown.",
+      "The same lint and smoke test run from the command line and as a GitHub Action.",
+      "One dependency: 18 MB installed, against 100 MB for MCP Inspector (measured 6 Dec 2026)."
+    ],
     extra: "npx mcp-master-tester" },
   { repo: "mind-maps", name: "Mind maps", stars: 88, text: "Notes as mind maps, from articles, trainings and books: SOLID, software design and more. “When you read it later, you will thank yourself.”" },
   { repo: "TechInterviews", name: "TechInterviews", stars: 10, site: "https://simplymanas.github.io/TechInterviews/", text: "Frequently asked questions and reading lists for tech interviews." },
@@ -550,15 +570,15 @@ window.PROJECTS = [
 
 /* Consulting and teaching. Offers, not a record of past events. */
 window.CONSULTING = [
-  { id: "guidance", name: "Career guidance", color: "red", lead: "One-to-one sessions for engineers who want to grow on purpose.",
+  { id: "guidance", for: "Engineers moving towards senior, staff or architect roles.", name: "Career guidance", color: "red", lead: "One-to-one sessions for engineers who want to grow on purpose.",
     items: ["Moving from senior engineer to architect", "Choosing depth or breadth: distributed systems, AI integration, cloud, backend", "Thinking in systems: trade-offs, CAP, event-driven or request-driven", "Building a visible engineering profile: GitHub, writing, talks", "Preparing for principal and architect interviews"] },
-  { id: "bootcamp", name: "Fresher interview bootcamp", color: "yellow", lead: "For freshers and early-career engineers getting ready for their first interviews.",
+  { id: "bootcamp", for: "Final-year students, graduates and engineers in their first two years.", name: "Fresher interview bootcamp", color: "yellow", lead: "For freshers and early-career engineers getting ready for their first interviews.",
     items: ["Core CS refreshers: data structures, algorithms, OOP, databases, networking", "Coding rounds: how to think aloud and handle being stuck", "System design basics, explained simply", "Resume, GitHub and LinkedIn that show real work", "Mock interviews with honest feedback"] },
-  { id: "training", name: "Training", color: "green", lead: "Hands-on sessions for teams, built on 21 years of production work.",
+  { id: "training", for: "Engineering teams and organisations.", name: "Training", color: "green", lead: "Hands-on sessions for teams, built on 21 years of production work.",
     items: ["Distributed systems and event-driven architecture", "Putting LLMs and agents into production systems", "Building and testing MCP servers", "System design fundamentals for every level", "Engineering practices: code review, ADRs, CI/CD"] },
-  { id: "speaking", name: "Speaking", color: "black", lead: "Talks for conferences, meetups, colleges and internal tech days.",
+  { id: "speaking", for: "Conferences, meetups, colleges and internal tech events.", name: "Speaking", color: "black", lead: "Talks for conferences, meetups, colleges and internal tech days.",
     items: ["AI in real systems: the model is only half the system", "What MCP servers really cost: lessons from measuring 78 of them", "From senior engineer to architect", "Back to basics: design patterns explained simply"] },
-  { id: "consulting", name: "Architecture consulting", color: "red", lead: "Advice on systems that have to work at scale.",
+  { id: "consulting", for: "Teams facing architecture or reliability challenges.", name: "Architecture consulting", color: "red", lead: "Advice on systems that have to work at scale.",
     items: ["System and API architecture: microservices, event-driven design, domain modelling", "AI-implemented systems: LLMs and agents as reliable components", "Distributed systems: Kafka, Redis, Couchbase, eventual consistency", "Cloud-native engineering: AWS, Docker, Kubernetes, CI/CD", "Engineering culture: code review standards, ADRs, engineering principles"] }
 ];
 
@@ -569,10 +589,10 @@ window.STORIES = {
     url: "https://github.com/simplymanas/tech-tales-with-manas",
     text: "Six-panel comics made for Instagram. Mr. Techie, an ordinary engineer at his desk, runs into a real production problem, and a reliability pattern saves the day.",
     episodes: [
-      { n: "02", title: "The Circuit Breaker Hero", date: "2026-12-08", url: "https://github.com/simplymanas/tech-tales-with-manas/blob/main/episodes/002-circuit-breaker-hero.md",
+      { n: "02", title: "The Circuit Breaker Hero", date: "2026-12-08", img: "assets/img/tech-tales/episode-02.jpg", thumb: "assets/img/tech-tales/episode-02-card.webp", url: "https://github.com/simplymanas/tech-tales-with-manas/blob/main/episodes/002-circuit-breaker-hero.md",
         text: "An inventory service starts failing and requests keep piling up. The circuit breaker steps in: CLOSED, then OPEN to fail fast, then HALF-OPEN to test recovery. It doesn’t repair the service; it stops you calling one that needs time to recover." },
-      { n: "01", title: "The timeout story", date: null, url: "https://github.com/simplymanas/tech-tales-with-manas/blob/main/episodes/001-timeout-story.md",
-        text: "The first episode in the series, on timeouts." }
+      { n: "01", title: "The Timeout Story", date: "2026-12-05", img: "assets/img/tech-tales/episode-01.jpg", thumb: "assets/img/tech-tales/episode-01-card.webp", url: "https://github.com/simplymanas/tech-tales-with-manas/blob/main/episodes/001-timeout-story.md",
+        text: "A shopping app calls a payment service that never answers, and every waiting request slows the whole app down. A five-second timeout lets it stop waiting and retry, fall back or tell the user. Always set a sensible timeout." }
     ]
   },
   backToBasics: {
@@ -580,7 +600,7 @@ window.STORIES = {
     url: "https://github.com/simplymanas/back-to-basics",
     text: "“You didn’t forget it. You just needed a reminder.” One-page visuals on fundamentals, explained so simply a 10-year-old can follow.",
     episodes: [
-      { n: "01", title: "System Design Patterns", img: "assets/img/back-to-basics-01.jpg", url: "https://github.com/simplymanas/back-to-basics/tree/main/episodes/01-system-design-patterns",
+      { n: "01", title: "System Design Patterns", img: "assets/img/back-to-basics-01.jpg", thumb: "assets/img/back-to-basics-01-card.webp", url: "https://github.com/simplymanas/back-to-basics/tree/main/episodes/01-system-design-patterns",
         text: "Four families of patterns on one page: architectural (microservices, layers, events), communication (request-response, pub-sub, gRPC), scalability (load balancing, caching, sharding) and availability (circuit breaker, bulkhead, redundancy)." }
     ]
   },

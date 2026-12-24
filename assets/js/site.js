@@ -76,7 +76,7 @@
   function buildBar() {
     var bar = document.getElementById("bar");
     if (!bar) return;
-    var links = NAV.map(function (n) {
+    var links = NAV.filter(function (n) { return n.top; }).map(function (n) {
       return el("a", { href: n.href, "aria-current": n.id === page ? "page" : null, text: n.name });
     });
     var btn = el("button", {
@@ -84,14 +84,14 @@
       "aria-haspopup": "dialog", "aria-controls": "drawer", "aria-expanded": "false",
       onclick: openDrawer
     }, [el("span", { text: "Menu" }), svgPath("M4 7h16M4 12h16M4 17h16", 22, { stroke: 1.8 })]);
-    bar.appendChild(el("a", { class: "mono", href: "index.html", "aria-label": "Manas Dash, home", text: "MD" }));
+    bar.appendChild(el("a", { class: "mono", href: "index.html", "aria-label": "MD: Manas Dash, home", text: "MD" }));
     bar.appendChild(el("nav", { class: "bar-nav", "aria-label": "Site" }, links));
     bar.appendChild(btn);
   }
 
   /* ---------- Right-side menu (pages + Elsewhere) ---------- */
   function buildDrawer() {
-    var pages = [EXTRA[0]].concat(NAV, EXTRA.slice(1));
+    var pages = EXTRA.concat(NAV);
     var navList = el("ul", { class: "drawer-nav" }, pages.map(function (n) {
       return el("li", null, [el("a", { href: n.href, "aria-current": n.id === page ? "page" : null }, [
         el("span", { class: "dn-name", text: n.name }),
@@ -211,13 +211,13 @@
     var idx = 0, timer = null, paused = reduceMotion, hold = false;
     var track = el("div", { class: "slides", tabindex: "0", "aria-label": "Photos. Use the left and right arrow keys to move." });
     photos.forEach(function (ph, i) {
-      track.appendChild(el("figure", { class: "slide", role: "group", "aria-roledescription": "slide", "aria-label": (i + 1) + " of " + photos.length + ": " + ph.title }, [
+      track.appendChild(el("div", { class: "slide", role: "group", "aria-roledescription": "slide", "aria-label": (i + 1) + " of " + photos.length + ": " + ph.title }, [el("figure", null, [
         el("img", { src: ph.src, alt: ph.title + ", a photo by Manas Dash", loading: i < 2 ? "eager" : "lazy", decoding: "async" }),
         el("figcaption", null, [
           el("span", { class: "s-title", text: ph.title }),
-          el("a", { href: ph.url, target: "_blank", rel: "noopener", text: "View on 500px", "aria-label": ph.title + " on 500px" })
+          el("a", { href: ph.url, target: "_blank", rel: "noopener", text: "View on 500px", "aria-label": "View on 500px: " + ph.title })
         ])
-      ]));
+      ])]));
     });
     var dots = el("div", { class: "dots", role: "group", "aria-label": "Choose a photo" }, photos.map(function (ph, i) {
       return el("button", { type: "button", class: "dot-btn", "aria-label": "Photo " + (i + 1) + ": " + ph.title, onclick: function () { go(i); restart(); } });
@@ -272,12 +272,58 @@
   }
 
   /* ---------- Boot ---------- */
+  /* ---------- Build-time stats (assets/js/stats.js, written by tools/prerender.js) ---------- */
+  var STATS = window.STATS || {};
+  function starsFor(p) {
+    var n = STATS.stars && STATS.stars[p.repo];
+    return typeof n === "number" ? n : p.stars;
+  }
+  function statsDate() { return longDate(STATS.updated || (window.SITE && window.SITE.updated) || "2026-12-24"); }
+
+  /* ---------- Featured project card (home and Open source) ---------- */
+  function more(href, text, ext) {
+    return el("a", { class: "more", href: href, target: ext ? "_blank" : null, rel: ext ? "noopener" : null }, [text + " ", el("span", { "aria-hidden": "true", text: "→" })]);
+  }
+  function featureCard(p, headingTag) {
+    var gh = "https://github.com/simplymanas/" + p.repo;
+    var version = STATS.npm && STATS.npm[p.npm];
+    var meta = [];
+    if (version) meta.push("v" + version + " on npm");
+    meta.push(starsFor(p) + " GitHub stars");
+    meta.push("MIT licence");
+    return el("article", { class: "feature" }, [
+      el("a", { class: "feature-shot", href: p.site || gh, target: "_blank", rel: "noopener", "aria-label": p.name + " website" }, [
+        el("img", { src: p.img, srcset: p.imgLarge ? p.img + " 900w, " + p.imgLarge + " 1440w" : null, sizes: "(max-width: 860px) 92vw, 50vw", alt: p.imgAlt, width: "900", height: "538", loading: "lazy", decoding: "async" })
+      ]),
+      el("div", { class: "feature-body" }, [
+        el("p", { class: "feature-kicker", text: "Featured project" }),
+        el(headingTag || "h2", { class: "feature-name" }, [el("a", { href: gh, target: "_blank", rel: "noopener" }, [p.name])]),
+        el("p", { class: "feature-tag", text: p.tagline }),
+        el("ul", { class: "feature-points" }, (p.points || []).map(function (t) { return el("li", { text: t }); })),
+        p.extra ? el("p", { class: "proj-cmd" }, [el("code", { text: p.extra })]) : null,
+        el("p", { class: "feature-links" }, [
+          p.site ? more(p.site, "Website and docs", true) : null,
+          more(gh, "GitHub", true),
+          p.npm ? more("https://www.npmjs.com/package/" + p.npm, "npm", true) : null,
+          p.video ? more(p.video, "Watch the demo", true) : null,
+          p.caseStudy ? more(p.caseStudy, "Read the case study") : null
+        ]),
+        el("p", { class: "feature-meta", text: meta.join(" · ") + ", as of " + statsDate() })
+      ])
+    ]);
+  }
+
+  // Parts marked data-pre hold a build-time snapshot (tools/prerender.js) for crawlers
+  // and slow connections. Clear them so the scripts render live content in their place.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pre]"), function (n) { n.textContent = ""; });
   Array.prototype.forEach.call(document.querySelectorAll(".year"), function (n) { n.textContent = new Date().getFullYear(); });
   buildBar();
   buildDrawer();
   buildFooter();
   loadQuote();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open-menu]"), function (b) { b.addEventListener("click", openDrawer); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-slider]"), function (h) { slider(h, window.PHOTOS); });
 
-  window.Site = { el: el, icon: icon, svgPath: svgPath, longDate: longDate, copyText: copyText, hrefFor: hrefFor, openDrawer: openDrawer };
+  window.Site = { el: el, icon: icon, svgPath: svgPath, longDate: longDate, copyText: copyText, hrefFor: hrefFor, openDrawer: openDrawer,
+    more: more, featureCard: featureCard, starsFor: starsFor, statsDate: statsDate };
 })();

@@ -53,7 +53,7 @@
           el("h3", { class: "entry-title" }, [el("a", { href: p.url, target: "_blank", rel: "noopener" }, [p.title])]),
           el("p", { class: "entry-tags" }, [el("a", { class: "tag", href: "collection.html?s=" + s.id, text: s.name }), el("span", { class: "entry-src", text: "on " + p.source })]),
           el("p", { class: "entry-why", text: p.why }),
-          el("a", { class: "more", href: p.url, target: "_blank", rel: "noopener", "aria-label": verb + " “" + p.title + "” on " + p.source }, [verb + " more ", el("span", { "aria-hidden": "true", text: "→" })])
+          el("a", { class: "more", href: p.url, target: "_blank", rel: "noopener", "aria-label": verb + " more: " + p.title + ", on " + p.source }, [verb + " more ", el("span", { "aria-hidden": "true", text: "→" })])
         ])
       ]));
     });
@@ -63,9 +63,10 @@
   function opensource() {
     var host = $("projects");
     window.PROJECTS.forEach(function (p) {
+      if (p.featured) { host.appendChild(el("div", { class: "proj is-featured" }, [S.featureCard(p, "h2")])); return; }
       var gh = "https://github.com/simplymanas/" + p.repo;
-      var star = el("span", { class: "stars", "data-repo": p.repo, title: "GitHub stars" }, [svgPath("M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z", 16), el("span", { class: "n", text: String(p.stars) })]);
-      host.appendChild(el("article", { class: "proj" + (p.featured ? " is-featured" : "") }, [
+      var star = el("span", { class: "stars", title: "GitHub stars on " + S.statsDate() }, [svgPath("M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z", 16), el("span", { class: "n", text: String(S.starsFor(p)) }), el("span", { class: "vh", text: " GitHub stars" })]);
+      host.appendChild(el("article", { class: "proj" }, [
         el("div", { class: "proj-top" }, [
           el("h2", { class: "proj-name" }, [el("a", { href: gh, target: "_blank", rel: "noopener" }, [p.name])]),
           star
@@ -78,17 +79,7 @@
         ])
       ]));
     });
-    // Live star counts; keep the saved numbers if GitHub can't be reached.
-    window.PROJECTS.forEach(function (p) {
-      if (!window.fetch) return;
-      fetch("https://api.github.com/repos/simplymanas/" + p.repo, { headers: { Accept: "application/vnd.github+json" } })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) {
-          if (!j || typeof j.stargazers_count !== "number") return;
-          var n = document.querySelector('.stars[data-repo="' + p.repo + '"] .n');
-          if (n) n.textContent = String(j.stargazers_count);
-        }).catch(function () {});
-    });
+    $("stars-note").textContent = "Star counts from GitHub on " + S.statsDate() + ".";
   }
 
   /* ---------- Consulting ---------- */
@@ -102,6 +93,7 @@
           el("h2", { class: "offer-name", id: "h-" + o.id, text: o.name })
         ]),
         el("p", { class: "offer-lead", text: o.lead }),
+        o["for"] ? el("p", { class: "offer-for" }, [el("b", { text: "For: " }), o["for"]]) : null,
         list(o.items),
         el("p", { class: "offer-cta" }, [
           el("a", { class: "btn", href: "mailto:" + window.SITE.email + "?subject=" + encodeURIComponent(o.name + " enquiry") }, ["Ask about " + o.name.toLowerCase()])
@@ -116,12 +108,18 @@
     var ST = window.STORIES;
     $("tt-text").textContent = ST.techTales.text;
     $("tt-link").href = ST.techTales.url;
+    var ig = (window.PROFILES.filter(function (x) { return x.id === "instagram"; })[0] || {}).url;
     ST.techTales.episodes.forEach(function (e) {
       $("tt-episodes").appendChild(el("article", { class: "episode" }, [
-        el("p", { class: "ep-no", text: "Episode " + e.n + (e.date ? " · " + longDate(e.date) : "") }),
-        el("h3", { class: "ep-title" }, [el("a", { href: e.url, target: "_blank", rel: "noopener" }, [e.title])]),
-        el("p", { class: "muted", text: e.text }),
-        more(e.url, "Read the script", true)
+        e.img ? el("a", { class: "ep-cover", href: e.url, target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" }, [
+          el("img", { src: e.thumb || e.img, alt: "", loading: "lazy", decoding: "async", width: "576", height: "720" })
+        ]) : null,
+        el("div", { class: "ep-body" }, [
+          el("p", { class: "ep-no", text: "Episode " + e.n + (e.date ? " · " + longDate(e.date) : "") }),
+          el("h3", { class: "ep-title" }, [el("a", { href: e.url, target: "_blank", rel: "noopener" }, [e.title])]),
+          el("p", { class: "muted", text: e.text }),
+          el("p", { class: "ep-links" }, [more(e.url, "Read the script", true), ig ? more(ig, "On Instagram", true) : null])
+        ])
       ]));
     });
     $("bb-text").textContent = ST.backToBasics.text;
@@ -129,7 +127,7 @@
     ST.backToBasics.episodes.forEach(function (e) {
       $("bb-episodes").appendChild(el("article", { class: "bb-episode" }, [
         el("a", { class: "bb-img", href: e.img, target: "_blank", rel: "noopener", "aria-label": "Open Episode " + e.n + " full size" }, [
-          el("img", { src: e.img, alt: "Back to Basics Episode " + e.n + ": " + e.title + ", an illustrated one-page guide", loading: "lazy", width: "820", height: "1230" })
+          el("img", { src: e.thumb || e.img, alt: "Back to Basics Episode " + e.n + ": " + e.title + ", an illustrated one-page guide", loading: "lazy", width: "640", height: "960" })
         ]),
         el("div", null, [
           el("p", { class: "ep-no", text: "Episode " + e.n }),

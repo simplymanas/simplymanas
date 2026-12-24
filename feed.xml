@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Manas Dash: writing</title>
+    <link>https://simplymanas.github.io/simplymanas/blog.html</link>
+    <atom:link href="https://simplymanas.github.io/simplymanas/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Software architect, 21 years in the craft. I write about AI in real systems, MCP, system design and the habits that make good engineers.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>I read the AI rules of 29 top GitHub repos. Here’s who will accept your AI-assisted pull request.</title>
+      <link>https://medium.com/simplymanas/i-read-the-ai-rules-of-29-top-github-repos-heres-who-will-accept-your-ai-assisted-pull-request-fafd53c51cee</link>
+      <guid isPermaLink="false">simplymanas-ai-rules-29-repos</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <category>AI in systems</category>
+      <description>Most will. But nearly half want something from you first, and a few won’t take your PR at all. (Medium)</description>
+    </item>
+    <item>
+      <title>A Spec Your Tests Can’t Check Is Just a Wish</title>
+      <link>https://medium.com/simplymanas/a-spec-your-tests-cant-check-is-just-a-wish-f827a5e02011</link>
+      <guid isPermaLink="false">simplymanas-spec-is-a-wish</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <category>AI in systems</category>
+      <description>I turned one line of my README into tests. Then I watched the package nearly triple in size, and the tests let it. (Medium)</description>
+    </item>
+    <item>
+      <title>The 12-Week AI Engineering Challenge: Build, Don’t Bookmark</title>
+      <link>https://medium.com/simplymanas/the-12-week-ai-engineering-challenge-build-dont-bookmark-9c1e572a9795</link>
+      <guid isPermaLink="false">simplymanas-twelve-week-ai</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <category>AI in systems</category>
+      <description>Part 1 of a four-part series. The rule is in the title: build, don’t bookmark. (Medium)</description>
+    </item>
+    <item>
+      <title>217M jobs are boarding, 128M cancelled: where jobs go by 2032</title>
+      <link>https://www.youtube.com/watch?v=PMjZxF5PW2M</link>
+      <guid isPermaLink="false">simplymanas-future-of-jobs-short</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Craft and career</category>
+      <description>A one-minute short on the WEF Future of Jobs Report 2027. Security, automation and AI/ML specialists grow fastest, while some clerical roles, and even some web developer roles, shrink. (YouTube)</description>
+    </item>
+    <item>
+      <title>Stateless MCP: How the 2026‑07‑28 Spec Changes the Way Agents Call Tools</title>
+      <link>https://medium.com/simplymanas/stateless-mcp-how-the-2026-07-28-spec-changes-the-way-agents-call-tools-01e7d69a9fef</link>
+      <guid isPermaLink="false">simplymanas-stateless-mcp</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <category>MCP in practice</category>
+      <description>Under the 2026-07-28 MCP spec, any server instance can answer any request. The companion demo runs one tool call across two instances behind a plain round-robin load balancer, with no sessions and no shared storage. (Medium)</description>
+    </item>
+    <item>
+      <title>What 78 popular MCP servers send to the model on every request</title>
+      <link>https://dev.to/simplymanas/what-78-popular-mcp-servers-send-to-the-model-on-every-request-1mba</link>
+      <guid isPermaLink="false">simplymanas-mcp-78-servers</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <category>MCP in practice</category>
+      <description>Every connected MCP server sends its whole tool list to the model with each request, and you pay for it every turn. Of 78 servers measured on 1 December, the median adds 3,522 tokens; twenty add over 10,000. (dev.to)</description>
+    </item>
+    <item>
+      <title>How much context do popular MCP servers use?</title>
+      <link>https://simplymanas.github.io/mcp-master-tester/survey.html</link>
+      <guid isPermaLink="false">simplymanas-mcp-survey</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <category>MCP in practice</category>
+      <description>A snapshot of what 28 popular MCP servers send to the model before you ask anything. Most are small, but connecting the four largest sends about 77,000 tokens with every request. (MCP Master Tester)</description>
+    </item>
+    <item>
+      <title>How Large Language Models Work: A Complete Design Guide</title>
+      <link>https://medium.com/simplymanas/how-large-language-models-work-a-complete-design-guide-9635358f4f17</link>
+      <guid isPermaLink="false">simplymanas-how-llms-work</guid>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
+      <category>System design</category>
+      <description>A study guide to how LLMs work, for senior to staff engineers and ML practitioners. (Medium)</description>
+    </item>
+    <item>
+      <title>Testing Any MCP Server, Step by Step, with MCP Master Tester</title>
+      <link>https://medium.com/simplymanas/testing-any-mcp-server-step-by-step-with-mcp-master-tester-5b5cf4c0cc35</link>
+      <guid isPermaLink="false">simplymanas-testing-mcp</guid>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
+      <category>MCP in practice</category>
+      <description>Instead of wiring a server into an AI client and squinting at what the model does, the tester connects straight to the server. You call each tool by hand and watch every JSON-RPC message go by. (Medium)</description>
+    </item>
+    <item>
+      <title>How UPI Works: A Complete System Design Guide</title>
+      <link>https://medium.com/simplymanas/how-upi-works-a-complete-system-design-guide-9b00e4dcbd1e</link>
+      <guid isPermaLink="false">simplymanas-how-upi-works</guid>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
+      <category>System design</category>
+      <description>A study guide to the design of India’s UPI payments system, for senior to staff engineers. (Medium)</description>
+    </item>
+    <item>
+      <title>MCP Master Tester: Test Any MCP Server in One Command (Free &amp; Open Source)</title>
+      <link>https://www.youtube.com/watch?v=wU5H3hoSfCc</link>
+      <guid isPermaLink="false">simplymanas-mcp-tester-video</guid>
+      <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
+      <category>MCP in practice</category>
+      <description>A walkthrough of MCP Master Tester, a free, open-source local web UI that connects to any MCP server over stdio, Streamable HTTP or SSE. It builds a form for every tool, resource and prompt from its schema. (YouTube)</description>
+    </item>
+    <item>
+      <title>Harness Engineering for AI: Why the Model Is Only Half the System</title>
+      <link>https://dzone.com/articles/harness-engineering-ai</link>
+      <guid isPermaLink="false">simplymanas-harness-engineering</guid>
+      <pubDate>Wed, 08 Jul 2026 00:00:00 GMT</pubDate>
+      <category>AI in systems</category>
+      <description>A raw LLM is an engine with no brakes, steering or dashboard; harness engineering builds the chassis around it. The article names six layers, from context and memory to observability, and builds each one into a working trip-planning agent. (DZone)</description>
+    </item>
+    <item>
+      <title>12 Principles for Better Software Engineering</title>
+      <link>https://dzone.com/articles/12-principles-great-developer-software-engineering-tips</link>
+      <guid isPermaLink="false">simplymanas-twelve-principles</guid>
+      <pubDate>Tue, 08 Jul 2025 00:00:00 GMT</pubDate>
+      <category>Craft and career</category>
+      <description>Twelve quotes turned into working principles, from “the most elegant solution is the one you never have to maintain” to “yesterday’s expertise is today’s starting line”. Great developers are thoughtful and communicative, not only good at code. (DZone)</description>
+    </item>
+    <item>
+      <title>Is AI Responsible for Its Actions, or Should Humans Take the Blame?</title>
+      <link>https://dzone.com/articles/are-you-responsible-or-is-ai</link>
+      <guid isPermaLink="false">simplymanas-who-is-responsible</guid>
+      <pubDate>Mon, 10 Mar 2025 00:00:00 GMT</pubDate>
+      <category>AI in systems</category>
+      <description>Blaming AI for a mistake is like blaming a calculator for a wrong input. The article sets out the principles of responsible AI and puts the duty on the people who build and run it. (DZone)</description>
+    </item>
+    <item>
+      <title>Code Wisdom 2024: A Yearlong Adventure of Developer Enlightenment</title>
+      <link>https://dzone.com/articles/code-wisdom-a-yearlong-adventure-of-developer-enlightenment</link>
+      <guid isPermaLink="false">simplymanas-code-wisdom-2024</guid>
+      <pubDate>Thu, 01 Feb 2024 00:00:00 GMT</pubDate>
+      <category>Craft and career</category>
+      <description>Twelve monthly themes, each with a quote, advice and what you gain from it: achievable goals in January, team collaboration in February, embracing new technology in March, and on through the year. (DZone)</description>
+    </item>
+    <item>
+      <title>LLM Strategies for Product Managers</title>
+      <link>https://dzone.com/articles/crafting-success-llm-strategies-for-product-manage</link>
+      <guid isPermaLink="false">simplymanas-llm-for-pms</guid>
+      <pubDate>Sat, 30 Dec 2023 00:00:00 GMT</pubDate>
+      <category>AI in systems</category>
+      <description>The article walks the product lifecycle from idea to launch and shows where an LLM can help at each stage. The skill underneath is prompt engineering: writing a query, command or brief the model can act on. (DZone)</description>
+    </item>
+    <item>
+      <title>What Is Good Database Design?: Modern Data Architecture Considerations, Challenges, and Recommendations</title>
+      <link>https://dzone.com/articles/what-is-good-database-design</link>
+      <guid isPermaLink="false">simplymanas-good-database-design</guid>
+      <pubDate>Fri, 22 Sep 2023 00:00:00 GMT</pubDate>
+      <category>System design</category>
+      <description>Good database design keeps data accurate, consistent and intact while staying fast and easy to use at volume. The article places storage, data access and presentation layers, then covers considerations, challenges and advice. (DZone)</description>
+    </item>
+    <item>
+      <title>NoSQL vs SQL: What, Where, and How</title>
+      <link>https://dzone.com/articles/nosql-vs-sql-learning-by-differentiating</link>
+      <guid isPermaLink="false">simplymanas-nosql-vs-sql</guid>
+      <pubDate>Sat, 25 Mar 2023 00:00:00 GMT</pubDate>
+      <category>System design</category>
+      <description>Compares relational and NoSQL databases: where each came from, which real applications use them, and when each performs better. NoSQL is an alternative for some use cases, not a replacement. (DZone)</description>
+    </item>
+    <item>
+      <title>The ChatGPT Model: A Real-Life Example</title>
+      <link>https://dzone.com/articles/the-chat-gpt-model</link>
+      <guid isPermaLink="false">simplymanas-chatgpt-real-life</guid>
+      <pubDate>Wed, 04 Jan 2023 00:00:00 GMT</pubDate>
+      <category>AI in systems</category>
+      <description>The piece explains what the ChatGPT model is, how its transformer predicts text one word at a time, and where chatbots could use it. It was written by prompting ChatGPT over and over, which makes the article its own example. (DZone)</description>
+    </item>
+    <item>
+      <title>Caching mind map, from my notes</title>
+      <link>https://dev.to/simplymanas/caching-mind-map-from-my-notes-4f6f</link>
+      <guid isPermaLink="false">simplymanas-caching-mind-map</guid>
+      <pubDate>Fri, 15 May 2020 00:00:00 GMT</pubDate>
+      <category>System design</category>
+      <description>A single downloadable mind map of caching, drawn from my own notes. Download it and zoom in on a branch to read it. (dev.to)</description>
+    </item>
+    <item>
+      <title>A Mind map on Spring Framework</title>
+      <link>https://dev.to/simplymanas/a-mind-map-on-spring-framework-34e7</link>
+      <guid isPermaLink="false">simplymanas-spring-mind-map</guid>
+      <pubDate>Tue, 11 Jun 2019 00:00:00 GMT</pubDate>
+      <category>Craft and career</category>
+      <description>A one-page mind map of the Spring Framework, from a note-taking experiment: notes drawn as mind maps are easier to come back to. (dev.to)</description>
+    </item>
+    <item>
+      <title>Tech Interviews: This might be your next question</title>
+      <link>https://dev.to/simplymanas/tech-interviews-this-might-be-your-next-question-575c</link>
+      <guid isPermaLink="false">simplymanas-tech-interviews</guid>
+      <pubDate>Mon, 31 Dec 2018 00:00:00 GMT</pubDate>
+      <category>Craft and career</category>
+      <description>A reading list for tech interviews, grouped by topic: system design, architecture, scaling, microservices and more. It lives on as the TechInterviews site on GitHub Pages. (dev.to)</description>
+    </item>
+    <item>
+      <title>Productivity Boosters: tools of my choice</title>
+      <link>https://dev.to/simplymanas/productivity--boosters-tools-of-my-choice-4ib5</link>
+      <guid isPermaLink="false">simplymanas-productivity-boosters</guid>
+      <pubDate>Sat, 05 May 2018 00:00:00 GMT</pubDate>
+      <category>Craft and career</category>
+      <description>A personal list of daily helpers: the Pomodoro technique, Codota for code search, Grammarly, FreeMind for notes, Google Keep, a simple to-do list and the Enki learning app. (dev.to)</description>
+    </item>
+  </channel>
+</rss>

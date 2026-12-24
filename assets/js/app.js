@@ -1,4 +1,4 @@
-/* Rendering and interactions for simplymanas.in. Content lives in data.js. */
+/* My collection page: bookshelf, filters, summaries. Content lives in data.js. */
 (function () {
   "use strict";
 
@@ -96,7 +96,9 @@
   function visiblePosts() { return ordered.filter(matches); }
 
   /* ---------- Static text ---------- */
-  $("hero-sub").textContent = "Everything I’ve written and recorded, with a short summary of each. Mark what you’ve read, save what you want to come back to.";
+  var withSummary = POSTS.filter(function (p) { return p.gist && p.takeaways && p.takeaways.length; }).length;
+  $("hero-sub").textContent = "Everything I’ve written and recorded. " + withSummary + " of the " + POSTS.length +
+    " pieces have a short summary and three takeaways. Mark what you’ve read, save what you want to come back to. Last updated " + fmtDate(SITE.updated) + ".";
 
   // collection.html?s=mcp opens on one section (used by the tags on the home page).
   try {
@@ -329,6 +331,16 @@
   var current = null;   // post id shown
   var openerEl = null;  // element to return focus to
 
+  function setShareParam(id) {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (id) q.set("a", id); else q.delete("a");
+      var qs = q.toString();
+      history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+    } catch (e) { /* file:// in some browsers, or very old ones */ }
+  }
+  function shareUrl(id) { return SITE.url + "collection.html?a=" + encodeURIComponent(id); }
+
   function openSummary(id) {
     current = id;
     openerEl = document.activeElement;
@@ -343,6 +355,7 @@
     if (typeof dialog.close === "function") dialog.close(); else dialog.removeAttribute("open");
   }
   dialog.addEventListener("close", function () {
+    setShareParam(null);
     if (openerEl && document.body.contains(openerEl)) openerEl.focus();
     else if (current && spineEls[current]) spineEls[current].focus();
   });
@@ -356,6 +369,7 @@
   function fillSummary() {
     var p = byId(current);
     if (!p) return;
+    setShareParam(p.id);
     var s = sectionById[p.section];
     var meta = $("sum-meta");
     meta.textContent = "";
@@ -403,8 +417,11 @@
     var p = byId(current);
     var text = p.title + "\n" + p.url + "\n\n" + (p.gist || p.why) +
       ((p.takeaways && p.takeaways.length) ? "\n\n" + p.takeaways.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") : "") +
-      (p.ask ? "\n\nAsk your team: " + p.ask : "") + "\n\nvia " + SITE.domain;
+      (p.ask ? "\n\nAsk your team: " + p.ask : "") + "\n\nvia " + SITE.url;
     copyText(text, "Summary copied");
+  });
+  $("sum-link").addEventListener("click", function () {
+    copyText(shareUrl(current), "Link copied");
   });
   dialog.addEventListener("keydown", function (e) {
     var tag = (e.target.tagName || "").toLowerCase();
@@ -464,4 +481,10 @@
   buildShelf();
   buildFilters();
   render();
+
+  // collection.html?a=<id> opens that summary straight away.
+  try {
+    var startPost = new URLSearchParams(window.location.search).get("a");
+    if (startPost && byId(startPost)) openSummary(startPost);
+  } catch (e) { /* ignore */ }
 })();
