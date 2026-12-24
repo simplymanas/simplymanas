@@ -14,7 +14,7 @@ window.SITE = {
   handle: "@simplymanas",
   url: "https://simplymanas.github.io/simplymanas/",
   tagline:
-    "Software architect, 21 years in the craft. I write about AI in real systems, MCP, system design and the habits that make good engineers.",
+    "Software development manager at Tesco Technology, 21 years in software. I write about AI in real systems, MCP, system design and the habits that make good engineers.",
   email: "simplymanas@gmail.com",
   updated: "2026-12-24",
   // Three pieces to lead with on the home page.
@@ -520,7 +520,7 @@ window.PHOTOS = [
 /* About me. Facts come from the GitHub profile README and about.me. */
 window.ABOUT = {
   intro: [
-    "I’m Manas Dash, a software architect with 21 years of hands-on production experience, currently at Tesco Technology in Bangalore.",
+    "I’m Manas Dash, a software development manager at Tesco Technology in Bangalore, where I lead a pricing engineering team. I’ve spent 21 years building software hands-on.",
     "My foundation is core computer science: distributed systems, event-driven architecture, API design and system thinking. I’ve spent two decades building systems that are resilient, observable and maintainable at retail scale, serving millions of customers.",
     "AI is a capability I apply through that craft, not instead of it. I’m not training models. I integrate LLMs into production pipelines, design agentic workflows, and make conversational AI a reliable part of distributed systems, the same way Kafka or Redis earn their place."
   ],
@@ -544,7 +544,7 @@ window.ABOUT = {
     "Knowledge sharing: writing, open source and mentoring"
   ],
   now: [
-    "Retail-scale distributed systems and AI-implemented solutions at Tesco Technology.",
+    "Leading a pricing engineering team at Tesco Technology: retail-scale distributed systems and AI-implemented solutions.",
     "MCP Master Tester, an open-source testing tool for MCP servers, in my own time.",
     "Writing about AI integration patterns, agentic workflows and LLMs in production."
   ],
