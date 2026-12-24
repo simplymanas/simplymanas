@@ -15,8 +15,7 @@ window.SITE = {
   domain: "simplymanas.in",
   tagline:
     "Software architect, 21 years in the craft. I write about AI in real systems, MCP, system design and the habits that make good engineers.",
-  email: "simplymanas@gmail.com",
-  newsCollected: "2026-12-23"
+  email: "simplymanas@gmail.com"
 };
 
 window.SECTIONS = [
@@ -465,135 +464,32 @@ window.POSTS = [
   }
 ];
 
-/* News: collected 23 Dec 2026 from the InfoQ, The New Stack, Cloudflare and
-   GitHub blog feeds. Gists are short paraphrases of each source's own summary. */
-window.NEWS = [
-  {
-    breaking: true,
-    topic: "Security",
-    date: "2026-12-23",
-    source: "InfoQ",
-    headline: "HashiCorp Suspends HCP Terraform After CI Credential Theft",
-    url: "https://www.infoq.com/news/2026/12/hashicorp-ci-credential-theft/",
-    gist: "Compromised automation accounts ran credential-stealing code, exposing release-signing keys and cloud secrets. HashiCorp restricted releases, rotated credentials and suspended its hosted Terraform service."
-  },
-  {
-    breaking: true,
-    topic: "AI",
-    date: "2026-12-23",
-    source: "InfoQ",
-    headline: "Anthropic Shifts Claude Code Best Practices From Prompt Tuning to Automated Harness Controls",
-    url: "https://www.infoq.com/news/2026/12/claude-code-playbook/",
-    gist: "The guidance moves from careful prompting to configuration, permission classification and verification. A classifier blocks risky commands, but deterministic deny rules, hooks and CI checks are still advised."
-  },
-  {
-    breaking: true,
-    topic: "Programming",
-    date: "2026-12-23",
-    source: "InfoQ",
-    headline: "Node.js 27 Alpha: First Release Under New Annual Cadence with V8 15.6 and New ECMAScript Features",
-    url: "https://www.infoq.com/news/2026/12/node-27-alpha/",
-    gist: "The first alpha under a yearly cadence brings V8 15.6, new iterator features and OpenSSL 4.1.0. Not for production; Node.js 27 LTS is planned for October 2027."
-  },
-  {
-    breaking: true,
-    topic: "Security",
-    date: "2026-12-21",
-    source: "The New Stack",
-    headline: "Malicious Qwen4 model on Hugging Face targets coding agents",
-    url: "https://thenewstack.io/qwen4-hugging-face-malware/",
-    gist: "JFrog researchers found hidden prompt injection attacks in a repackaged Qwen4 model on Hugging Face."
-  },
-  {
-    breaking: false,
-    topic: "AI",
-    date: "2026-12-22",
-    source: "InfoQ",
-    headline: "Anthropic Scales Code Review with Outcome-Driven Policies, Cutting Reverts by Two-Thirds",
-    url: "https://www.infoq.com/news/2026/12/ai-code-review/",
-    gist: "A policy engine routes each change to zero, one or two human reviewers and audits production outcomes daily. Reverts fell from 4.9 to 1.6 per 1,000 merges."
-  },
-  {
-    breaking: false,
-    topic: "AI",
-    date: "2026-12-23",
-    source: "InfoQ",
-    headline: "Your Evals Are Lying to You: Debugging LLM-as-Judge and RAG Evaluations Before Wrong Answers Ship",
-    url: "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/",
-    gist: "When code is cheap to write, the hard part is knowing it is right. The failures an LLM judge can hide, and the experiments that expose them."
-  },
-  {
-    breaking: false,
-    topic: "AI",
-    date: "2026-12-21",
-    source: "The New Stack",
-    headline: "Every major cloud now has an MCP server, and each one logs agent actions differently",
-    url: "https://thenewstack.io/mcp-server-security-checks/",
-    gist: "A six-month review of a read-only MCP server shows why security teams look hard at an agent’s identity, reach, approvals and audit trail."
-  },
-  {
-    breaking: false,
-    topic: "Architecture",
-    date: "2026-12-22",
-    source: "InfoQ",
-    headline: "Inside Honeycomb's Move From Lambda Functions to Managed Instances",
-    url: "https://www.infoq.com/news/2026/12/honeycomb-lambda-functions/",
-    gist: "Honeycomb moved most of its query compute to Lambda Managed Instances, which run on EC2 capacity it chooses, cutting costs by up to 56%."
-  },
-  {
-    breaking: false,
-    topic: "Architecture",
-    date: "2026-12-21",
-    source: "InfoQ",
-    headline: "Pinterest Rebuilds Guardian Abuse Platform, Reducing Indexed Data Scale from 20K to 1K Columns",
-    url: "https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse/",
-    gist: "A monolith became separate paths for analytics, streaming and replay, built on StarRocks, Flink and Iceberg, with sub-second feature-discovery queries."
-  },
-  {
-    breaking: false,
-    topic: "Reliability",
-    date: "2026-12-21",
-    source: "Cloudflare",
-    headline: "Introducing global rate limiting",
-    url: "https://blog.cloudflare.com/global-rate-limiting/",
-    gist: "A tiered, push-based replication system keeps rate-limit counters in sync across the edge, to protect origins from highly distributed attacks."
-  },
-  {
-    breaking: false,
-    topic: "Reliability",
-    date: "2026-12-21",
-    source: "The New Stack",
-    headline: "Your traces look fine. Your context propagation is broken.",
-    url: "https://thenewstack.io/context-propagation-silent-failures/",
-    gist: "Every request that crosses a service boundary must carry its trace context. When it silently doesn’t, traces still look healthy."
-  },
-  {
-    breaking: false,
-    topic: "Reliability",
-    date: "2026-12-18",
-    source: "Cloudflare",
-    headline: "Observing BGP during an RPKI outage",
-    url: "https://blog.cloudflare.com/bgp-during-rpki-outage/",
-    gist: "A renewed RPKI trust anchor certificate published on 18 November caused an outage for some networks. How it affected BGP, and mitigations for next time."
-  },
-  {
-    breaking: false,
-    topic: "Programming",
-    date: "2026-12-21",
-    source: "InfoQ",
-    headline: "Java News Roundup: Oracle CSPUs, jitNN, JNoSQL, Grails, LangChain4j CDI, Eclipse Conatia",
-    url: "https://www.infoq.com/news/2026/12/java-news-roundup-dec14-2026/",
-    gist: "The week of 14 December in Java: Oracle’s December patch updates, new projects jitNN and Eclipse Conatia, and point releases across the ecosystem."
-  },
-  {
-    breaking: false,
-    topic: "Programming",
-    date: "2026-12-21",
-    source: "GitHub Blog",
-    headline: "Highlights from Git 2.98",
-    url: "https://github.blog/open-source/git/highlights-from-git-2-98/",
-    gist: "Faster pushes into large repositories and better performance for repositories that share objects, as Git prepares for 3.0."
-  }
+/* Site menu. The first six appear in the top bar on wide screens; all appear in the side menu. */
+window.NAV = [
+  { id: "work", name: "Work", href: "work.html", blurb: "What I do at Tesco Technology, and how I think about architecture." },
+  { id: "blog", name: "Blog", href: "blog.html", blurb: "Everything I’ve published, newest first." },
+  { id: "collection", name: "My collection", href: "collection.html", blurb: "The bookshelf: every article with a summary, to read and track." },
+  { id: "opensource", name: "Open source", href: "opensource.html", blurb: "MCP Master Tester, mind maps and other things I build in the open." },
+  { id: "consulting", name: "Consulting", href: "consulting.html", blurb: "Career guidance, training, talks, interview bootcamps and consulting." },
+  { id: "storytelling", name: "Storytelling", href: "storytelling.html", blurb: "Tech Tales comics, Back to Basics visuals, videos and photos." }
+];
+window.NAV_EXTRA = [
+  { id: "home", name: "Home", href: "index.html" },
+  { id: "about", name: "About", href: "about.html" },
+  { id: "contact", name: "Contact", href: "about.html#contact" }
+];
+
+/* Photo slider: my own photos from 500px.com/simplymanas (camera watermarks cropped). */
+window.PHOTOS = [
+  { src: "assets/img/photos/sunset.jpg", title: "Sunset near Lake", url: "https://500px.com/photo/rypIArlE14Q" },
+  { src: "assets/img/photos/deep-breath.jpg", title: "Deep breath", url: "https://500px.com/photo/l2LnmUETIkO" },
+  { src: "assets/img/photos/white-for-me.jpg", title: "White for me", url: "https://500px.com/photo/0cqSPeZwdfJ" },
+  { src: "assets/img/photos/colors.jpg", title: "Colors", url: "https://500px.com/photo/BkQyQHIC3a4" },
+  { src: "assets/img/photos/tesco-bengaluru.jpg", title: "Tesco Bengaluru", url: "https://500px.com/photo/DrmQOPa3hTF" },
+  { src: "assets/img/photos/cloud.jpg", title: "Cloud", url: "https://500px.com/photo/58HKC58qqAQ" },
+  { src: "assets/img/photos/flowers.jpg", title: "Flowers", url: "https://500px.com/photo/zwyJ09ASHuy" },
+  { src: "assets/img/photos/imperial.jpg", title: "Imperial", url: "https://500px.com/photo/vScIoZRvr8h" },
+  { src: "assets/img/photos/horse.jpg", title: "Untitled", url: "https://500px.com/photo/nUBJlApVHNv" }
 ];
 
 /* About me. Facts come from the GitHub profile README and about.me. */
@@ -610,11 +506,22 @@ window.ABOUT = {
     { label: "Based in", value: "Bangalore, India" },
     { label: "Education", value: "MCA" }
   ],
+  beyond: [
+    "I take photos on my phone and share them on 500px and Unsplash.",
+    "I post short travel videos on YouTube, from Pondicherry and Yelagiri to Prayagraj and Scotland.",
+    "I take notes as mind maps, and share them as #MindMapMondays.",
+    "Ikigai: happiness is the destination. Sharing is the vehicle."
+  ],
+  focus: [
+    "AI-implemented systems: LLMs and agents as reliable parts of production architecture",
+    "Distributed architecture: event-driven design, Kafka, Redis, eventual consistency",
+    "Engineering leadership: standards, reviews, architectural decision records",
+    "Knowledge sharing: writing, open source and mentoring"
+  ],
   now: [
     "Retail-scale distributed systems and AI-implemented solutions at Tesco Technology.",
     "MCP Master Tester, an open-source testing tool for MCP servers, in my own time.",
-    "Writing about AI integration patterns, agentic workflows and LLMs in production.",
-    "Ikigai: happiness is the destination. Sharing is the vehicle."
+    "Writing about AI integration patterns, agentic workflows and LLMs in production."
   ],
   stack: [
     { group: "Core", items: ["Java", "Python", "Spring", "Linux", "Git"] },
@@ -622,49 +529,73 @@ window.ABOUT = {
     { group: "AI in systems", items: ["LLM integration", "Conversational AI", "Agentic AI", "MCP"] },
     { group: "Practices", items: ["Microservices", "CI/CD", "Agile", "ADRs"] }
   ],
-  projects: [
-    {
-      name: "MCP Master Tester",
-      url: "https://github.com/simplymanas/mcp-master-tester",
-      site: "https://simplymanas.github.io/mcp-master-tester/",
-      text: "Test any MCP server: a local web UI to run its tools, plus lint, a smoke test and evals for CI. One npx command."
-    },
-    {
-      name: "stateless-mcp-demo",
-      url: "https://github.com/simplymanas/stateless-mcp-demo",
-      text: "One MCP tool call across two server instances behind a round-robin load balancer, under the 2026-07-28 spec."
-    },
-    {
-      name: "mind-maps",
-      url: "https://github.com/simplymanas/mind-maps",
-      text: "Notes as mind maps, from articles, trainings and books: SOLID, software design and more."
-    },
-    {
-      name: "TechInterviews",
-      url: "https://github.com/simplymanas/TechInterviews",
-      site: "https://simplymanas.github.io/TechInterviews/",
-      text: "Frequently asked questions and reading lists for tech interviews."
-    },
-    {
-      name: "back-to-basics",
-      url: "https://github.com/simplymanas/back-to-basics",
-      text: "A visual series on fundamentals for engineers at every level. No fluff."
-    }
+  askMeAbout: ["System architecture", "Going from senior engineer to architect", "Building in public"],
+  collaborate: ["Distributed systems", "AI-implemented systems", "Java", "Python"]
+};
+
+/* Open source. `stars` is the count on 23 Dec 2026; the page fetches live counts from GitHub when it can. */
+window.PROJECTS = [
+  { repo: "mcp-master-tester", name: "MCP Master Tester", featured: true, stars: 7, site: "https://simplymanas.github.io/mcp-master-tester/",
+    text: "Test any MCP server: a local web UI to run its tools, plus lint with a token budget, a smoke test, a breaking-change diff, tool-selection evals and a registry check for CI. One npx command, two dependencies.",
+    extra: "npx mcp-master-tester" },
+  { repo: "mind-maps", name: "Mind maps", stars: 88, text: "Notes as mind maps, from articles, trainings and books: SOLID, software design and more. “When you read it later, you will thank yourself.”" },
+  { repo: "TechInterviews", name: "TechInterviews", stars: 10, site: "https://simplymanas.github.io/TechInterviews/", text: "Frequently asked questions and reading lists for tech interviews." },
+  { repo: "stateless-mcp-demo", name: "stateless-mcp-demo", stars: 0, text: "One MCP tool call across two server instances behind a round-robin load balancer, under the 2026-07-28 spec, plus a UTCP example." },
+  { repo: "back-to-basics", name: "Back to Basics", stars: 0, text: "A visual series on fundamentals for engineers at every level. No fluff, no filler." },
+  { repo: "software-design", name: "software-design", stars: 4, text: "Ways to design software that scales." },
+  { repo: "AwesomeTEDvideos", name: "Awesome TED videos", stars: 3, site: "https://simplymanas.github.io/AwesomeTEDvideos/", text: "A list of TED talks that are really inspiring." },
+  { repo: "exciting-prompts", name: "exciting-prompts", stars: 2, text: "One prompt at a time." },
+  { repo: "skills-verse", name: "skills-verse", stars: 0, text: "Skills for AI agents." }
+];
+
+/* Consulting and teaching. Offers, not a record of past events. */
+window.CONSULTING = [
+  { id: "guidance", name: "Career guidance", color: "red", lead: "One-to-one sessions for engineers who want to grow on purpose.",
+    items: ["Moving from senior engineer to architect", "Choosing depth or breadth: distributed systems, AI integration, cloud, backend", "Thinking in systems: trade-offs, CAP, event-driven or request-driven", "Building a visible engineering profile: GitHub, writing, talks", "Preparing for principal and architect interviews"] },
+  { id: "bootcamp", name: "Fresher interview bootcamp", color: "yellow", lead: "For freshers and early-career engineers getting ready for their first interviews.",
+    items: ["Core CS refreshers: data structures, algorithms, OOP, databases, networking", "Coding rounds: how to think aloud and handle being stuck", "System design basics, explained simply", "Resume, GitHub and LinkedIn that show real work", "Mock interviews with honest feedback"] },
+  { id: "training", name: "Training", color: "green", lead: "Hands-on sessions for teams, built on 21 years of production work.",
+    items: ["Distributed systems and event-driven architecture", "Putting LLMs and agents into production systems", "Building and testing MCP servers", "System design fundamentals for every level", "Engineering practices: code review, ADRs, CI/CD"] },
+  { id: "speaking", name: "Speaking", color: "black", lead: "Talks for conferences, meetups, colleges and internal tech days.",
+    items: ["AI in real systems: the model is only half the system", "What MCP servers really cost: lessons from measuring 78 of them", "From senior engineer to architect", "Back to basics: design patterns explained simply"] },
+  { id: "consulting", name: "Architecture consulting", color: "red", lead: "Advice on systems that have to work at scale.",
+    items: ["System and API architecture: microservices, event-driven design, domain modelling", "AI-implemented systems: LLMs and agents as reliable components", "Distributed systems: Kafka, Redis, Couchbase, eventual consistency", "Cloud-native engineering: AWS, Docker, Kubernetes, CI/CD", "Engineering culture: code review standards, ADRs, engineering principles"] }
+];
+
+/* Storytelling. */
+window.STORIES = {
+  techTales: {
+    name: "Tech Tales with Manas",
+    url: "https://github.com/simplymanas/tech-tales-with-manas",
+    text: "Six-panel comics made for Instagram. Mr. Techie, an ordinary engineer at his desk, runs into a real production problem, and a reliability pattern saves the day.",
+    episodes: [
+      { n: "02", title: "The Circuit Breaker Hero", date: "2026-12-08", url: "https://github.com/simplymanas/tech-tales-with-manas/blob/main/episodes/002-circuit-breaker-hero.md",
+        text: "An inventory service starts failing and requests keep piling up. The circuit breaker steps in: CLOSED, then OPEN to fail fast, then HALF-OPEN to test recovery. It doesn’t repair the service; it stops you calling one that needs time to recover." },
+      { n: "01", title: "The timeout story", date: null, url: "https://github.com/simplymanas/tech-tales-with-manas/blob/main/episodes/001-timeout-story.md",
+        text: "The first episode in the series, on timeouts." }
+    ]
+  },
+  backToBasics: {
+    name: "Back to Basics",
+    url: "https://github.com/simplymanas/back-to-basics",
+    text: "“You didn’t forget it. You just needed a reminder.” One-page visuals on fundamentals, explained so simply a 10-year-old can follow.",
+    episodes: [
+      { n: "01", title: "System Design Patterns", img: "assets/img/back-to-basics-01.jpg", url: "https://github.com/simplymanas/back-to-basics/tree/main/episodes/01-system-design-patterns",
+        text: "Four families of patterns on one page: architectural (microservices, layers, events), communication (request-response, pub-sub, gRPC), scalability (load balancing, caching, sharding) and availability (circuit breaker, bulkhead, redundancy)." }
+    ]
+  },
+  videos: [
+    { id: "wU5H3hoSfCc", title: "MCP Master Tester: Test Any MCP Server in One Command", date: "2026-10-18", kind: "Demo" },
+    { id: "PMjZxF5PW2M", title: "217M jobs are boarding, 128M cancelled: where jobs go by 2032", date: "2026-12-13", kind: "Short" },
+    { id: "DbECj6Yui8Y", title: "Sunrise at Puducherry", date: "2025-10-06", kind: "Travel" },
+    { id: "YFA8AoVuyD0", title: "Yelagiri, a hill station in Tamil Nadu", date: "2025-09-10", kind: "Travel" },
+    { id: "SIpHdZW_8bQ", title: "Scotland", date: "2025-10-11", kind: "Travel" },
+    { id: "bg-R56ZPs9Q", title: "Paradise Beach, Pondicherry", date: "2025-10-06", kind: "Travel" }
   ],
-  guidance: [
-    "Moving from senior engineer to architect",
-    "Choosing depth or breadth: distributed systems, AI integration, cloud, backend",
-    "Thinking in systems: trade-offs, CAP, event-driven or request-driven",
-    "Building a visible engineering profile: GitHub, writing, talks",
-    "Preparing for principal and architect interviews"
-  ],
-  consulting: [
-    "System and API architecture",
-    "AI-implemented systems: LLMs and agents as reliable components",
-    "Distributed systems: Kafka, Redis, Couchbase, eventual consistency",
-    "Cloud-native engineering: AWS, Docker, Kubernetes, CI/CD",
-    "Engineering culture: code review, ADRs, engineering principles"
-  ]
+  mindMaps: {
+    url: "https://github.com/simplymanas/mind-maps",
+    posts: ["caching-mind-map", "spring-mind-map"]
+  }
 };
 
 /*
@@ -687,4 +618,21 @@ window.PROFILES = [
   { id: "500px", name: "500px", handle: "simplymanas", url: "https://500px.com/simplymanas", what: "Photography", group: "photos" },
   { id: "quora", name: "Quora", handle: "Manas Dash", url: "https://www.quora.com/profile/Manas-Dash-1", what: "Answers", group: "writing" },
   { id: "aboutme", name: "about.me", handle: "simplymanas", url: "https://about.me/simplymanas", what: "One-page card", group: "work" }
+];
+
+/* Fallback quotes, used only when the quote APIs can't be reached. */
+window.QUOTES = [
+  { text: "Good architecture is not about chasing what’s new. It’s about knowing what’s foundational.", author: "Manas Dash" },
+  { text: "Simplicity is prerequisite for reliability.", author: "Edsger W. Dijkstra" },
+  { text: "Programs must be written for people to read, and only incidentally for machines to execute.", author: "Harold Abelson" },
+  { text: "Premature optimization is the root of all evil.", author: "Donald Knuth" },
+  { text: "If you want to go fast, go alone. If you want to go far, go together.", author: "African proverb" },
+  { text: "Everything should be made as simple as possible, but not simpler.", author: "Albert Einstein" },
+  { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+  { text: "The best way to predict the future is to invent it.", author: "Alan Kay" },
+  { text: "Make it work, make it right, make it fast.", author: "Kent Beck" },
+  { text: "The most dangerous phrase in the language is: we’ve always done it this way.", author: "Grace Hopper" },
+  { text: "Spectacular achievement is always preceded by unspectacular preparation.", author: "Robert H. Schuller" },
+  { text: "Tell me and I forget. Teach me and I remember. Involve me and I learn.", author: "Benjamin Franklin" },
+  { text: "Happiness is the destination. Sharing is the vehicle.", author: "Manas Dash" }
 ];

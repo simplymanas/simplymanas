@@ -3,7 +3,7 @@
   "use strict";
 
   var SITE = window.SITE, SECTIONS = window.SECTIONS, POSTS = window.POSTS,
-      ROLES = window.ROLES, NEWS = window.NEWS;
+      ROLES = window.ROLES;
 
   var $ = function (id) { return document.getElementById(id); };
   var sectionById = {};
@@ -98,7 +98,7 @@
   /* ---------- Static text ---------- */
   $("hero-sub").textContent = "Everything I’ve written and recorded, with a short summary of each. Mark what you’ve read, save what you want to come back to.";
 
-  // writing.html?s=mcp opens on one section (used by the tags on the home page).
+  // collection.html?s=mcp opens on one section (used by the tags on the home page).
   try {
     var startSec = new URLSearchParams(window.location.search).get("s");
     if (startSec && sectionById[startSec]) state.section = startSec;
@@ -448,76 +448,6 @@
     $("q").focus();
   });
 
-  /* ---------- News ---------- */
-  var newsTopic = "All", tickerIdx = 0, paused = reduceMotion, tickerTimer = null;
-  var breaking = NEWS.filter(function (n) { return n.breaking; });
-  if (!breaking.length) breaking = NEWS.slice(0, 4);
-
-  function renderTicker() {
-    var n = breaking[tickerIdx];
-    $("ticker-meta").textContent = n.source + " · " + fmtDate(n.date) + " · " + n.topic;
-    var h = $("ticker-headline");
-    h.textContent = n.headline;
-    h.href = n.url;
-    $("ticker-gist").textContent = n.gist;
-    $("ticker-count").textContent = (tickerIdx + 1) + " / " + breaking.length;
-  }
-  function tick(dir) { tickerIdx = (tickerIdx + dir + breaking.length) % breaking.length; renderTicker(); }
-  function startTimer() {
-    stopTimer();
-    if (!paused) tickerTimer = setInterval(function () { tick(1); }, 7000);
-  }
-  function stopTimer() { if (tickerTimer) clearInterval(tickerTimer); tickerTimer = null; }
-  function setPaused(v) {
-    paused = v;
-    var b = $("news-pause");
-    b.textContent = paused ? "Play" : "Pause";
-    b.setAttribute("aria-pressed", paused ? "true" : "false");
-    b.setAttribute("aria-label", paused ? "Play rotating stories" : "Pause rotating stories");
-    startTimer();
-  }
-  $("news-prev").addEventListener("click", function () { tick(-1); startTimer(); });
-  $("news-next").addEventListener("click", function () { tick(1); startTimer(); });
-  $("news-pause").addEventListener("click", function () { setPaused(!paused); });
-  // Hovering or focusing the ticker holds it still, so it never moves while being read.
-  var tickerBox = $("ticker");
-  tickerBox.addEventListener("mouseenter", stopTimer);
-  tickerBox.addEventListener("mouseleave", startTimer);
-  tickerBox.addEventListener("focusin", stopTimer);
-  tickerBox.addEventListener("focusout", startTimer);
-  document.addEventListener("visibilitychange", function () { if (document.hidden) stopTimer(); else startTimer(); });
-
-  function renderNewsList() {
-    var ul = $("news-list");
-    ul.textContent = "";
-    NEWS.filter(function (n) { return newsTopic === "All" || n.topic === newsTopic; })
-      .sort(function (a, b) { return b.date.localeCompare(a.date); })
-      .forEach(function (n) {
-        ul.appendChild(el("li", null, [
-          el("a", { href: n.url, target: "_blank", rel: "noopener", title: n.gist }, [n.headline]),
-          el("span", { class: "src", text: n.source + " · " + fmtDate(n.date) + " · " + n.topic })
-        ]));
-      });
-    Array.prototype.forEach.call(document.querySelectorAll(".topic"), function (t) {
-      t.setAttribute("aria-pressed", t.getAttribute("data-topic") === newsTopic ? "true" : "false");
-    });
-  }
-  function buildNews() {
-    $("news-collected").textContent = "Collected " + fmtDate(SITE.newsCollected);
-    var topics = ["All"];
-    NEWS.forEach(function (n) { if (topics.indexOf(n.topic) === -1) topics.push(n.topic); });
-    var box = $("topics");
-    topics.forEach(function (t) {
-      box.appendChild(el("button", {
-        type: "button", class: "topic", "data-topic": t, "aria-pressed": t === newsTopic ? "true" : "false", text: t,
-        onclick: function () { newsTopic = t; renderNewsList(); }
-      }));
-    });
-    renderTicker();
-    renderNewsList();
-    setPaused(paused);
-  }
-
   /* ---------- Clear marks ---------- */
   $("clear-marks").addEventListener("click", function () {
     var n = Object.keys(marks.read).length + Object.keys(marks.saved).length;
@@ -533,6 +463,5 @@
   /* ---------- Boot ---------- */
   buildShelf();
   buildFilters();
-  buildNews();
   render();
 })();
