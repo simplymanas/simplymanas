@@ -134,6 +134,7 @@ I volunteer at **[Bommenahalli VLPS](https://bvlps.in/team/manas-ranjan-das/)**,
 - 👩‍🏫 **Teachers in government schools** — teaching with smart boards and AI tools
 - 🏛️ **Government offices** — practical AI for public-sector staff
 - ❤️ **People who help the needy** — computers and AI for NGOs and volunteers
+- 🔜 **Coming soon: career guidance & mentorship** — free one-to-one guidance for students and engineers finding their way. I'm shaping it now.
 
 Always free, for government schools and offices, and for groups that help people in need. Details on [my Giving back page](https://simplymanas.github.io/simplymanas/giving-back.html).
 
