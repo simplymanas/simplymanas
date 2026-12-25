@@ -1,5 +1,5 @@
 // Every page at three screen sizes: layout, menu, slider, touch targets, page content.
-const PAGES = ["index", "work", "blog", "collection", "opensource", "consulting", "storytelling", "about"];
+const PAGES = ["index", "work", "blog", "collection", "opensource", "giving-back", "storytelling", "about"];
 const SIZES = [{ w: 380, h: 820 }, { w: 720, h: 1000 }, { w: 1366, h: 900 }];
 const FOOTER_ICONS = 10; // FOOT in site.js
 
@@ -150,15 +150,21 @@ module.exports = async ({ browser, base, check, data }) => {
         check(+st === data.STATS.stars["mind-maps"], `${tag} mind-maps stars ${st} from stats.js`);
         check(/Star counts from GitHub on \w+ \d+, \d{4}/.test(await page.locator("#stars-note").textContent()), `${tag} star counts dated`);
       }
-      if (name === "consulting") {
-        const names = await page.locator(".offer-name").allTextContents();
-        check((await page.locator(".offer-for").count()) === data.CONSULTING.length, `${tag} each offer says who it is for`);
-        check(data.CONSULTING.every((o) => names.includes(o.name)), `${tag} offers: ${names.join(" / ")}`);
-        const m = await page.locator("#bootcamp .btn").getAttribute("href");
-        check(m.startsWith("mailto:" + data.SITE.email + "?subject=Fresher"), `${tag} bootcamp mail link`);
-        await page.click('.offer-nav a[href="#speaking"]');
-        await page.waitForTimeout(1500);
-        check(await page.evaluate(() => { const r = document.getElementById("speaking").getBoundingClientRect(); return r.top >= -2 && r.top < 120; }), `${tag} offer nav jumps to Speaking`);
+      if (name === "giving-back") {
+        const names = await page.locator(".help-name").allTextContents();
+        check(data.GIVING.help.every((h) => names.includes(h.name)), `${tag} help cards: ${names.join(" / ")}`);
+        const m = await page.locator("#teachers .help-cta a").getAttribute("href");
+        check(m === "mailto:" + data.SITE.email + "?subject=" + encodeURIComponent("Free class: Teachers in government schools"), `${tag} per-card mail link`);
+        const txt = (await page.locator("main").innerText()).toLowerCase();
+        check(!/consult|training|book a session|speaking|fee\b/.test(txt.replace(/no fees/g, "")), `${tag} no paid offers on the page`);
+        // The 100 MB video is not requested until someone presses play.
+        const vid = [];
+        page.on("request", (r) => { if (r.url().endsWith(".mp4")) vid.push(r.url()); });
+        await page.route("**/*.mp4", (r) => r.fulfill({ status: 200, contentType: "video/mp4", body: "" }));
+        check(vid.length === 0 && (await page.locator("video").count()) === 0, `${tag} video not loaded before play`);
+        await page.click("a.vid-card");
+        await page.waitForTimeout(300);
+        check((await page.locator("video.vid-player").count()) === 1 && vid.length >= 1, `${tag} pressing play swaps in the video (${vid.length} request)`);
       }
       if (name === "storytelling") {
         const eps = data.STORIES.techTales.episodes.length, vids = data.STORIES.videos.length;

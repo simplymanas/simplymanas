@@ -495,7 +495,7 @@ window.NAV = [
   { id: "blog", name: "Writing", href: "blog.html", top: true, blurb: "Articles and videos, newest first." },
   { id: "collection", name: "My collection", href: "collection.html", blurb: "Every piece with a summary, to read and keep track of." },
   { id: "opensource", name: "Open source", href: "opensource.html", top: true, blurb: "MCP Master Tester and the other tools I build in the open." },
-  { id: "consulting", name: "Work with me", href: "consulting.html", top: true, blurb: "Mentoring, interview bootcamps, training, talks and consulting." },
+  { id: "giving", name: "Giving back", href: "giving-back.html", top: true, blurb: "Free computer and AI classes for government schools and offices, and for people who help those in need." },
   { id: "storytelling", name: "Storytelling", href: "storytelling.html", blurb: "Tech Tales comics, Back to Basics visuals, videos and photos." },
   { id: "about", name: "About", href: "about.html", top: true, blurb: "My story, life beyond work, and how to reach me." },
   { id: "contact", name: "Contact", href: "about.html#contact", top: true }
@@ -575,7 +575,8 @@ window.ABOUT = {
   now: [
     "Leading a pricing engineering team at Tesco Technology: retail-scale distributed systems and AI-implemented solutions.",
     "MCP Master Tester, an open-source testing tool for MCP servers, in my own time.",
-    "Writing about AI integration patterns, agentic workflows and LLMs in production."
+    "Writing about AI integration patterns, agentic workflows and LLMs in production.",
+    "Volunteering at Bommenahalli VLPS, a government school near Bangalore, where I teach computers to all five classes."
   ],
   stack: [
     { group: "Core", items: ["Java", "Python", "Spring", "Linux", "Git"] },
@@ -613,18 +614,34 @@ window.PROJECTS = [
 ];
 
 /* Consulting and teaching. Offers, not a record of past events. */
-window.CONSULTING = [
-  { id: "guidance", for: "Engineers moving towards senior, staff or architect roles.", name: "Career guidance", color: "red", lead: "One-to-one sessions for engineers who want to grow on purpose.",
-    items: ["Moving from senior engineer to architect", "Choosing depth or breadth: distributed systems, AI integration, cloud, backend", "Thinking in systems: trade-offs, CAP, event-driven or request-driven", "Building a visible engineering profile: GitHub, writing, talks", "Preparing for principal and architect interviews"] },
-  { id: "bootcamp", for: "Final-year students, graduates and engineers in their first two years.", name: "Fresher interview bootcamp", color: "yellow", lead: "For freshers and early-career engineers getting ready for their first interviews.",
-    items: ["Core CS refreshers: data structures, algorithms, OOP, databases, networking", "Coding rounds: how to think aloud and handle being stuck", "System design basics, explained simply", "Resume, GitHub and LinkedIn that show real work", "Mock interviews with honest feedback"] },
-  { id: "training", for: "Engineering teams and organisations.", name: "Training", color: "green", lead: "Hands-on sessions for teams, built on 21 years of production work.",
-    items: ["Distributed systems and event-driven architecture", "Putting LLMs and agents into production systems", "Building and testing MCP servers", "System design fundamentals for every level", "Engineering practices: code review, ADRs, CI/CD"] },
-  { id: "speaking", for: "Conferences, meetups, colleges and internal tech events.", name: "Speaking", color: "black", lead: "Talks for conferences, meetups, colleges and internal tech days.",
-    items: ["AI in real systems: the model is only half the system", "What MCP servers really cost: lessons from measuring 78 of them", "From senior engineer to architect", "Back to basics: design patterns explained simply"] },
-  { id: "consulting", for: "Teams facing architecture or reliability challenges.", name: "Architecture consulting", color: "red", lead: "Advice on systems that have to work at scale.",
-    items: ["System and API architecture: microservices, event-driven design, domain modelling", "AI-implemented systems: LLMs and agents as reliable components", "Distributed systems: Kafka, Redis, Couchbase, eventual consistency", "Cloud-native engineering: AWS, Docker, Kubernetes, CI/CD", "Engineering culture: code review standards, ADRs, engineering principles"] }
-];
+/* Giving back: free classes only. Unpaid, in my own time, separate from my job. */
+window.GIVING = {
+  school: {
+    name: "Bommenahalli VLPS",
+    profile: "https://bvlps.in/team/manas-ranjan-das/",
+    smartBoard: "https://bvlps.in/smart-board-teaching/",
+    video: "https://bvlps.in/wp-content/uploads/2026/09/BVLPS-Computer-Class.mp4"
+  },
+  help: [
+    { id: "kids", color: "red", who: "Children in government schools", name: "Computer classes",
+      lead: "From first clicks to first code, taught on the school’s own smart board or computers.",
+      items: ["Using a computer: keyboard, mouse, files and typing", "Staying safe online", "A first taste of coding through games and puzzles"] },
+    { id: "teachers", color: "yellow", who: "Teachers in government schools", name: "Teaching with smart boards and AI",
+      lead: "Getting more out of the tools already in the classroom.",
+      items: ["Smart board lessons that keep children involved", "AI assistants for preparing lessons and worksheets", "What to check, and what never to share"] },
+    { id: "offices", color: "green", who: "Government offices", name: "Practical AI for public-sector staff",
+      lead: "What AI tools can and can’t do for everyday work.",
+      items: ["Drafting letters, summaries and reports faster", "Checking what an AI tool tells you", "Keeping citizens’ data private"] },
+    { id: "helpers", color: "black", who: "People who help the needy", name: "Computers and AI for NGOs and volunteers",
+      lead: "For charities, shelters, trusts and community groups.",
+      items: ["Spreadsheets and forms for donors, volunteers and records", "Free tools that save hours each week", "Simple automation and AI, used responsibly"] }
+  ],
+  rules: [
+    { title: "Always free", text: "No fees and no paid work of any kind." },
+    { title: "In my own time", text: "Outside working hours, and separate from my day job." },
+    { title: "For those who serve others", text: "Government schools and offices, and groups that help people in need." }
+  ]
+};
 
 /* Storytelling. */
 window.STORIES = {

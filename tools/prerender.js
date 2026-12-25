@@ -31,7 +31,7 @@ const { pathToFileURL } = require("url");
 const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
-const PAGES = ["index", "work", "blog", "collection", "opensource", "consulting", "storytelling", "about"];
+const PAGES = ["index", "work", "blog", "collection", "opensource", "giving-back", "storytelling", "about"];
 
 const AUTO_FILE = path.join(ROOT, "assets/js/posts-auto.js");
 

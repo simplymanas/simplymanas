@@ -7,7 +7,7 @@ module.exports = async ({ browser, base, check, data }) => {
     blog: { "#blog-list .entry": posts, ".year-head": 2, ".reco a": 2 },
     collection: { ".post": posts, ".sec": data.SECTIONS.length, ".spine": posts },
     opensource: { ".proj": data.PROJECTS.length, "#stars-note": 1, ".feature-meta": 1 },
-    consulting: { ".offer": data.CONSULTING.length, "#offer-nav li": data.CONSULTING.length },
+    "giving-back": { ".help-card": data.GIVING.help.length, "#rules li": data.GIVING.rules.length, "a.vid-card[href$='.mp4']": 1, ".class-links a": 2 },
     storytelling: { ".episode": data.STORIES.techTales.episodes.length, "#videos li": data.STORIES.videos.length, ".slide": data.PHOTOS.length, "#unsplash-grid a": data.UNSPLASH.photos.length, "#unsplash-grid img[loading=lazy][width][height]": data.UNSPLASH.photos.length },
     about: { "#about-text p": 1, "#beyond li": data.ABOUT.beyond.length }
   };
