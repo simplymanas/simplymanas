@@ -774,3 +774,13 @@ p code, li code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; f
   .spine:hover, .spine:focus-visible, .bb-img:hover { transform: none; }
   .video:hover .v-thumb img { transform: none; }
 }
+
+/* ---------- Unsplash gallery (Storytelling) ---------- */
+.ugrid { list-style: none; margin: 8px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ugrid a { display: block; overflow: hidden; border-radius: 2px; background: #e9e4dc; }
+.ugrid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .4s ease; }
+.ugrid a:hover img { transform: scale(1.03); }
+.ugrid a:focus-visible { outline-offset: 3px; }
+@media (max-width: 860px) { .ugrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .ugrid img { transition: none; } .ugrid a:hover img { transform: none; } }
+.ugrid-title { margin-top: clamp(36px, 4vw, 52px); }
