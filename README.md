@@ -1,11 +1,14 @@
 <h1 align="center">Hi there, I'm ✨ Manas Dash ✨ 👋</h1>
 
 <p align="center">
-  <em>Software Architect · 21 Years in the Craft · Implementing AI into real systems . Distributed Systems  · Bangalore, India</em>
+  <em>Software Development Manager at Tesco Technology · Leading a pricing engineering team · 21 Years in the Craft · Distributed Systems · Implementing AI into real systems · Bangalore, India</em>
 </p>
 
 <!-- ══════════════════ SOCIAL LINKS ══════════════════ -->
 <p align="center">
+  <a href="https://simplymanas.github.io/simplymanas/" target="_blank">
+    <img src="https://img.shields.io/badge/Website-simplymanas.github.io-1F2937?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"/>
+  </a>
   <a href="https://www.linkedin.com/in/simplymanas-in/" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-simplymanas-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
@@ -50,7 +53,7 @@
 
 > *"Good architecture is not about chasing what's new — it's about knowing what's foundational."*
 
-I'm **Manas Dash** — a **Software Architect with 21 years of hands-on production experience**, currently at **Tesco Technology, Bangalore**.
+I'm **Manas Dash** — a **Software Development Manager at Tesco Technology, Bangalore**, where I lead a pricing engineering team, backed by **21 years of hands-on production experience**.
 
 My foundation is **core computer science**: distributed systems, event-driven architecture, API design, and system thinking. These aren't stepping stones for me — they are the work. I've spent two decades building systems that are resilient, observable, and maintainable at retail scale, serving millions of customers across one of the world's largest retailers.
 
@@ -72,13 +75,14 @@ My philosophy: understand the core deeply, apply the new deliberately, and share
 
 ## 🚀 What I'm Up To
 
-- 🔭 **Working on:** Retail-scale distributed systems & AI-implemented solutions at Tesco Technology, and [MCP Master Tester](https://github.com/simplymanas/mcp-master-tester) in my own time
+- 🔭 **Working on:** Leading a pricing engineering team at Tesco Technology (retail-scale distributed systems & AI-implemented solutions), and [MCP Master Tester](https://github.com/simplymanas/mcp-master-tester) in my own time
+- 📚 **Curating:** [The tech lead's shelf](https://simplymanas.github.io/tech-lead-shelf/) — posts by others I recommend to tech leads
 - 🤖 **Currently focused on:** Applying LLMs and agentic AI within production system architectures
 - 🧱 **Core belief:** Distributed systems and good architecture are non-negotiable — AI sits on top of them, not instead of them
 - 🌱 **Deepening:** AI integration patterns, agentic workflows, and LLM-in-production engineering
 - 😊 **IKIGAI:** Happiness is the destination. Sharing is the vehicle.
 - 👯 **Open to collaborate on:** Distributed systems · AI-implemented systems · Java · Python
-- 💬 **Ask me about:** System architecture, going from senior to architect, or building in public
+- 💬 **Ask me about:** System architecture, going from senior engineer to architect or engineering manager, or building in public
 - 😄 **Pronouns:** Beyond He and She
 - ⚡ **Fun fact:** Talk to me to find out!
 
@@ -141,7 +145,9 @@ I consult on:
 - ☁️ **Cloud-Native Engineering** — AWS, Docker, Kubernetes, CICD pipelines built for teams shipping at pace
 - 📐 **Engineering Culture** — code review standards, SDLC maturity, architectural decision records, and engineering principles
 
-> 📫 **Get in touch:** [simplymanas@gmail.com](mailto:simplymanas@gmail.com) · [LinkedIn](https://www.linkedin.com/in/simplymanas-in/) · [about.me](https://about.me/simplymanas)
+> 🎤 Also: corporate training, speaking engagements, and a fresher bootcamp for cracking interviews. Details on [my consulting page](https://simplymanas.github.io/simplymanas/consulting.html).
+
+> 📫 **Get in touch:** [simplymanas@gmail.com](mailto:simplymanas@gmail.com) · [Website](https://simplymanas.github.io/simplymanas/) · [LinkedIn](https://www.linkedin.com/in/simplymanas-in/) · [about.me](https://about.me/simplymanas)
 
 ---
 
