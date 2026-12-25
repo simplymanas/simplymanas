@@ -124,19 +124,25 @@ button, input, select { font: inherit; color: inherit; }
 }
 .banner-credit a { color: inherit; text-underline-offset: 3px; }
 .banner-credit a:hover { color: #fff; }
-.banner-inner, .banner-work, .banner-blog, .banner-collection, .banner-opensource, .banner-consulting, .banner-storytelling, .banner-about, .banner-lost {
+.banner-inner, .banner-work, .banner-blog, .banner-collection, .banner-opensource, .banner-giving, .banner-storytelling, .banner-about, .banner-lost {
   min-height: clamp(300px, 42vh, 400px);
   background-image: linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.3) 48%, rgba(0,0,0,.5) 100%), var(--photo);
   background-position: center var(--photo-y, 50%);
 }
-.banner-work { --photo: url("../img/photos/tesco-bengaluru.webp"); --photo-y: 40%; }
-.banner-blog { --photo: url("../img/photos/cloud.webp"); --photo-y: 55%; }
-.banner-collection { --photo: url("../img/photos/sunset.webp"); --photo-y: 78%; }
-.banner-opensource { --photo: url("../img/photos/imperial.webp"); --photo-y: 45%; }
-.banner-consulting { --photo: url("../img/photos/white-for-me.webp"); --photo-y: 50%; }
-.banner-storytelling { --photo: url("../img/photos/colors.webp"); --photo-y: 50%; }
-.banner-about { --photo: url("../img/photos/deep-breath.webp"); --photo-y: 30%; }
-.banner-lost { --photo: url("../img/photos/flowers.webp"); --photo-y: 50%; }
+/* Page banners: my photos on Unsplash (assets/img/banners/<page>-1600.webp, -800.webp on phones). */
+.banner-work { --photo: url("../img/banners/work-1600.webp"); --photo-sm: url("../img/banners/work-800.webp"); --photo-y: 55%; }
+.banner-blog { --photo: url("../img/banners/blog-1600.webp"); --photo-sm: url("../img/banners/blog-800.webp"); --photo-y: 75%; }
+.banner-collection { --photo: url("../img/banners/collection-1600.webp"); --photo-sm: url("../img/banners/collection-800.webp"); --photo-y: 60%; }
+.banner-opensource { --photo: url("../img/banners/opensource-1600.webp"); --photo-sm: url("../img/banners/opensource-800.webp"); --photo-y: 45%; }
+.banner-giving { --photo: url("../img/banners/giving-1600.webp"); --photo-sm: url("../img/banners/giving-800.webp"); --photo-y: 70%; }
+.banner-storytelling { --photo: url("../img/banners/storytelling-1600.webp"); --photo-sm: url("../img/banners/storytelling-800.webp"); --photo-y: 55%; }
+.banner-about { --photo: url("../img/banners/about-1600.webp"); --photo-sm: url("../img/banners/about-800.webp"); --photo-y: 60%; }
+.banner-lost { --photo: url("../img/banners/lost-1600.webp"); --photo-sm: url("../img/banners/lost-800.webp"); --photo-y: 55%; }
+@media (max-width: 720px) {
+  .banner-work, .banner-blog, .banner-collection, .banner-opensource, .banner-giving, .banner-storytelling, .banner-about, .banner-lost {
+    background-image: linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.3) 48%, rgba(0,0,0,.5) 100%), var(--photo-sm, var(--photo));
+  }
+}
 .bar {
   width: 100%; max-width: var(--max); margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -784,3 +790,58 @@ p code, li code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; f
 @media (max-width: 860px) { .ugrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { .ugrid img { transition: none; } .ugrid a:hover img { transform: none; } }
 .ugrid-title { margin-top: clamp(36px, 4vw, 52px); }
+
+/* ---------- Giving back ---------- */
+.give-lead { font-size: clamp(26px, 3.4vw, 42px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; max-width: 30ch; }
+.give-lead em { font-family: var(--script); font-style: normal; font-weight: 400; color: var(--red); font-size: 1.35em; letter-spacing: 0; line-height: .8; padding: 0 .06em; }
+.give-note { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
+.give-note::before { content: ""; width: 28px; height: 2px; background: var(--red); }
+.page-giving main > .wrap + .wrap { padding-top: clamp(56px, 7vw, 96px); }
+.classroom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.class-text p { margin-bottom: 14px; max-width: 46ch; font-size: 18px; }
+.class-text .kicker { border-bottom: 0; padding-bottom: 6px; margin-bottom: 0; font-size: 13px; }
+.class-links { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.class-video { margin: 0; }
+.class-video figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+/* The video card is drawn as a classroom smart board until someone presses play. */
+.vid-card {
+  position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; padding: clamp(16px, 2.4vw, 28px);
+  border: 10px solid #2b2b2b; border-radius: 6px; background: radial-gradient(120% 90% at 30% 20%, #2f5d46 0%, #1d3b2c 60%, #142a20 100%);
+  color: #fff; text-decoration: none; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45);
+}
+.vid-board { position: absolute; inset: 18% 30% 40% 10%; }
+.vid-line { position: absolute; left: 0; height: 3px; width: 70%; border-radius: 2px; background: rgba(255,255,255,.5); top: 22%; }
+.vid-line.short { width: 42%; top: 46%; }
+.vid-cursor { position: absolute; left: 74%; top: 10%; width: 14px; height: 20px; background: #fff; clip-path: polygon(0 0, 100% 62%, 52% 64%, 70% 100%, 52% 100%, 36% 68%, 0 90%); animation: cursor 4s ease-in-out infinite; }
+@keyframes cursor { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-60px, 26px); } }
+.vid-play {
+  position: absolute; left: 50%; top: 46%; width: 76px; height: 76px; margin: -38px 0 0 -38px; display: grid; place-items: center; padding-left: 4px;
+  border-radius: 50%; background: #fff; color: var(--red); transition: transform .25s ease;
+}
+.vid-card:hover .vid-play, .vid-card:focus-visible .vid-play { transform: scale(1.08); }
+.vid-title { position: relative; font-size: clamp(17px, 1.8vw, 21px); font-weight: 600; }
+.vid-player { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; }
+.help-grid { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.help-card { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 32px); border: 1px solid var(--line); border-top-width: 4px; background: #fff; }
+.help-card:nth-child(1) { border-top-color: var(--red); }
+.help-card:nth-child(2) { border-top-color: var(--yellow); }
+.help-card:nth-child(3) { border-top-color: var(--green); }
+.help-card:nth-child(4) { border-top-color: var(--black); }
+.help-who { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.help-name { margin-top: 10px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+.help-lead { margin-top: 8px; color: var(--muted); }
+.help-list { margin: 16px 0 0; padding: 0; list-style: none; }
+.help-list li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid var(--line); }
+.help-list li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 8px; height: 2px; background: var(--ink); }
+.help-cta { margin-top: auto; padding-top: 14px; }
+.rules { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); }
+.rules li { padding-top: 18px; border-top: 2px solid var(--ink); }
+.rule-n { display: block; font-family: var(--script); font-size: 44px; line-height: 1; color: var(--red); }
+.rule-title { margin-top: 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.rules p { margin-top: 6px; color: var(--muted); }
+.give-ask { padding-bottom: clamp(24px, 4vw, 48px); }
+@media (max-width: 860px) {
+  .classroom, .help-grid { grid-template-columns: minmax(0, 1fr); }
+  .rules { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .vid-cursor { animation: none; } .vid-play { transition: none; } }

@@ -20,7 +20,7 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const BASE = "https://simplymanas.github.io/simplymanas/";
-const REDIRECTS = ["writing.html"];
+const REDIRECTS = ["writing.html", "consulting.html"];
 const NOINDEX = ["404.html"]; // links checked, SEO rules skipped
 const errors = [];
 const fail = (file, msg) => errors.push(`${file}: ${msg}`);

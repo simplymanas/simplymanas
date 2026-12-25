@@ -1,4 +1,4 @@
-/* Inner pages: Work, Blog, Open source, Consulting, Storytelling, About. Content comes from data.js. */
+/* Inner pages: Work, Blog, Open source, Giving back, Storytelling, About. Content comes from data.js. */
 (function () {
   "use strict";
   var S = window.Site, el = S.el, icon = S.icon, svgPath = S.svgPath, longDate = S.longDate;
@@ -82,26 +82,37 @@
     $("stars-note").textContent = "Star counts from GitHub on " + S.statsDate() + ".";
   }
 
-  /* ---------- Consulting ---------- */
-  function consulting() {
-    var host = $("offers"), nav = $("offer-nav");
-    window.CONSULTING.forEach(function (o) {
-      nav.appendChild(el("li", null, [el("a", { href: "#" + o.id }, [el("span", { class: "dot dot-" + o.color, "aria-hidden": "true" }), o.name])]));
-      host.appendChild(el("section", { class: "offer", id: o.id, "aria-labelledby": "h-" + o.id, tabindex: "-1" }, [
-        el("div", { class: "offer-head" }, [
-          el("span", { class: "dot dot-" + o.color, "aria-hidden": "true" }),
-          el("h2", { class: "offer-name", id: "h-" + o.id, text: o.name })
-        ]),
-        el("p", { class: "offer-lead", text: o.lead }),
-        o["for"] ? el("p", { class: "offer-for" }, [el("b", { text: "For: " }), o["for"]]) : null,
-        list(o.items),
-        el("p", { class: "offer-cta" }, [
-          el("a", { class: "btn", href: "mailto:" + window.SITE.email + "?subject=" + encodeURIComponent(o.name + " enquiry") }, ["Ask about " + o.name.toLowerCase()])
-        ])
+  /* ---------- Giving back ---------- */
+  function giving() {
+    var G = window.GIVING;
+    G.help.forEach(function (h, n) {
+      $("help-grid").appendChild(el("li", { class: "help-card", id: h.id }, [
+        el("p", { class: "help-who" }, [el("span", { class: "dot dot-" + h.color, "aria-hidden": "true" }), h.who]),
+        el("h3", { class: "help-name", text: h.name }),
+        el("p", { class: "help-lead", text: h.lead }),
+        list(h.items, "help-list"),
+        el("p", { class: "help-cta" }, [el("a", { class: "link", href: "mailto:" + window.SITE.email + "?subject=" + encodeURIComponent("Free class: " + h.who) }, ["Ask for this class"])])
       ]));
     });
-    $("ask").appendChild(list(window.ABOUT.askMeAbout));
+    G.rules.forEach(function (r, n) {
+      $("rules").appendChild(el("li", null, [
+        el("span", { class: "rule-n", "aria-hidden": "true", text: "0" + (n + 1) }),
+        el("h3", { class: "rule-title", text: r.title }),
+        el("p", { text: r.text })
+      ]));
+    });
   }
+  // The class video is 100 MB: load it only when someone asks to play it.
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-video]"), function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var v = el("video", { class: "vid-player", src: a.href, controls: "", playsinline: "", preload: "auto", "aria-label": a.getAttribute("data-label") || "Video" });
+      a.parentNode.replaceChild(v, a);
+      var p = v.play && v.play();
+      if (p && p.catch) p.catch(function () {});
+      v.focus();
+    });
+  });
 
   /* ---------- Storytelling ---------- */
   function storytelling() {
@@ -182,6 +193,6 @@
     $("open-elsewhere").addEventListener("click", function () { S.openDrawer(); });
   }
 
-  var run = { work: work, blog: blog, opensource: opensource, consulting: consulting, storytelling: storytelling, about: about }[page];
+  var run = { work: work, blog: blog, opensource: opensource, giving: giving, storytelling: storytelling, about: about }[page];
   if (run) run();
 })();

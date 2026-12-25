@@ -39,12 +39,12 @@ module.exports = async ({ browser, base, check, data }) => {
     check(scriptRequests.length === 1, "count.js loaded once");
     check(await page.evaluate(() => window.__gc.some((e) => e.path === "/simplymanas/index.html")), "visit counted");
 
-    await page.click(".cta a.btn >> text=Book a session");
+    await page.click(".cta a.btn >> text=Ask for a free class");
     await page.locator("#contact").scrollIntoViewIfNeeded();
     await page.click("#contact a[href*='linkedin.com']");
     await page.click(".hero-actions a[href='work.html']").catch(() => {});
     const events = await page.evaluate(() => window.__gc.filter((e) => e.event).map((e) => e.path));
-    check(events.includes("email: Book a session"), `Book a session counted (${events.join(", ")})`);
+    check(events.includes("email: Free class request"), `Ask for a free class counted (${events.join(", ")})`);
     check(events.includes("out: www.linkedin.com"), "LinkedIn link counted");
     check(events.length === 2, "links within the site are not counted as events");
     await ctx.close();

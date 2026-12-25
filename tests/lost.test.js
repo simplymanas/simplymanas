@@ -17,11 +17,11 @@ module.exports = async ({ browser, base, check, data }) => {
     links: [...document.querySelectorAll("main a")].map((a) => a.pathname),
     robots: document.querySelector('meta[name="robots"]').content
   }));
-  check(s.bg.includes("flowers.webp"), "404 banner photo loads (" + s.bg.slice(0, 60) + ")");
+  check(s.bg.includes("banners/lost-1600.webp"), "404 banner photo loads (" + s.bg.slice(0, 60) + ")");
   check(/Great Vibes/.test(s.font), "404 heading uses the site font");
   check(s.bar === data.NAV.filter((n) => n.top).length, `404 top bar has its links (${s.bar})`);
   check(s.foot >= 10, `404 footer icons (${s.foot})`);
-  check(s.links.length === 5 && s.links.every((p) => /^\/simplymanas\/[\w.]+$/.test(p)), "404 links point into /simplymanas/: " + s.links.join(" "));
+  check(s.links.length === 5 && s.links.every((p) => /^\/simplymanas\/[\w.-]+$/.test(p)), "404 links point into /simplymanas/: " + s.links.join(" "));
   check(s.robots === "noindex", "404 page is noindex");
   check(!errors.length, "no script errors on 404: " + errors.join("; "));
   check(!bad.length, "every 404 page asset loads: " + bad.join(", "));
