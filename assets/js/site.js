@@ -83,7 +83,7 @@
       type: "button", class: "menu-btn", id: "menu-btn",
       "aria-haspopup": "dialog", "aria-controls": "drawer", "aria-expanded": "false",
       onclick: openDrawer
-    }, [el("span", { text: "Menu" }), svgPath("M4 7h16M4 12h16M4 17h16", 22, { stroke: 1.8 })]);
+    }, [el("span", { class: "mb-wide", text: "More" }), el("span", { class: "mb-narrow", text: "Menu" }), svgPath("M4 7h16M4 12h16M4 17h16", 22, { stroke: 1.8 })]);
     bar.appendChild(el("a", { class: "mono", href: "index.html", "aria-label": "MD: Manas Dash, home", text: "MD" }));
     bar.appendChild(el("nav", { class: "bar-nav", "aria-label": "Site" }, links));
     bar.appendChild(btn);
@@ -305,6 +305,7 @@
           p.site ? more(p.site, "Website and docs", true) : null,
           more(gh, "GitHub", true),
           p.npm ? more("https://www.npmjs.com/package/" + p.npm, "npm", true) : null,
+          p.scorecard ? more(p.scorecard, "Monthly scorecard", true) : null,
           p.video ? more(p.video, "Watch the demo", true) : null,
           p.caseStudy ? more(p.caseStudy, "Read the case study") : null
         ]),

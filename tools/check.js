@@ -21,6 +21,7 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const BASE = "https://simplymanas.github.io/simplymanas/";
 const REDIRECTS = ["writing.html"];
+const NOINDEX = ["404.html"]; // links checked, SEO rules skipped
 const errors = [];
 const fail = (file, msg) => errors.push(`${file}: ${msg}`);
 
@@ -37,11 +38,15 @@ for (const file of pages) {
   const refs = [...html.matchAll(/\s(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
   for (const ref of refs) {
     if (!ref || /^(https?:|mailto:|tel:|data:|#|javascript:)/i.test(ref)) continue;
-    const target = ref.split(/[?#]/)[0];
+    const target = ref.split(/[?#]/)[0].replace(/^\/simplymanas\//, "") || "index.html";
     if (target && !exists(target)) fail(file, `broken internal link: ${ref}`);
   }
 
   if (REDIRECTS.includes(file)) continue;
+  if (NOINDEX.includes(file)) {
+    if (!/<meta name="robots" content="noindex">/.test(html)) fail(file, "must be noindex");
+    continue;
+  }
 
   const title = attr(html, /<title>([^<]*)<\/title>/);
   const desc = attr(html, /<meta name="description" content="([^"]*)"/);

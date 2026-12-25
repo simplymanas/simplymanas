@@ -135,7 +135,7 @@ module.exports = async ({ browser, base, check, data }) => {
       }
       if (name === "work") {
         check((await page.locator("#stack h3").count()) === data.ABOUT.stack.length && (await page.locator("#facts div").count()) === data.ABOUT.facts.length, `${tag} stack and facts`);
-        check((await page.locator("#case-mcp .case-list li").count()) === 7, `${tag} case study sections`);
+        check((await page.locator("#case-mcp .case-list li").count()) === 8, `${tag} case study sections`);
       }
       if (name === "blog") {
         const e = await page.locator("#blog-list .entry").count(), y = await page.locator(".year-head").allTextContents();

@@ -561,7 +561,7 @@ window.ABOUT = {
 /* Open source. `stars` is the count on 23 Dec 2026; the page fetches live counts from GitHub when it can. */
 window.PROJECTS = [
   { repo: "mcp-master-tester", name: "MCP Master Tester", featured: true, stars: 7, site: "https://simplymanas.github.io/mcp-master-tester/",
-    npm: "mcp-master-tester", video: "https://www.youtube.com/watch?v=wU5H3hoSfCc", caseStudy: "work.html#case-mcp",
+    npm: "mcp-master-tester", scorecard: "https://simplymanas.github.io/mcp-master-tester/scorecard.html", video: "https://www.youtube.com/watch?v=wU5H3hoSfCc", caseStudy: "work.html#case-mcp",
     img: "assets/img/mcp-master-tester-900.webp", imgLarge: "assets/img/mcp-master-tester.webp",
     imgAlt: "MCP Master Tester connected to the MCP reference server: the tool list, a form for the echo tool, its result and the live protocol log",
     tagline: "Test any MCP server. Inspect tools, validate behaviour and catch problems before integration.",
@@ -569,7 +569,8 @@ window.PROJECTS = [
     points: [
       "Every tool gets a form built from its schema, and every JSON-RPC message is shown.",
       "The same lint and smoke test run from the command line and as a GitHub Action.",
-      "One dependency: 18 MB installed, against 100 MB for MCP Inspector (measured 6 Dec 2026)."
+      "One dependency: 22 MB installed, against 100 MB for MCP Inspector (measured 25 Dec 2026).",
+      "100 pull requests so far, 7 merged from 6 outside contributors (26 Dec 2026)."
     ],
     extra: "npx mcp-master-tester" },
   { repo: "mind-maps", name: "Mind maps", stars: 88, text: "Notes as mind maps, from articles, trainings and books: SOLID, software design and more. “When you read it later, you will thank yourself.”" },
