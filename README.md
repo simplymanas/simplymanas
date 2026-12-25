@@ -120,32 +120,22 @@ My philosophy: understand the core deeply, apply the new deliberately, and share
 
 ---
 
-## 🎯 Career Guidance & Tech Consultancy
+## 🤝 Giving Back
 
-> Available for **1:1 guidance sessions** and **consultancy engagements**. Grounded in 21 years of real delivery — not theory.
+> Teaching is how I give back: **free** computer and AI classes — unpaid, in my own time, and separate from my job.
 
-### 👨‍🏫 Career Guidance
+### 🏫 In the classroom
 
-I work with engineers and developers who are:
+I volunteer at **[Bommenahalli VLPS](https://bvlps.in/team/manas-ranjan-das/)**, a government school near Bangalore, teaching computers to all five classes on the school's smart boards. [Watch a computer class →](https://bvlps.in/smart-board-teaching/)
 
-- 🚀 **Navigating the Senior → Architect transition** — the shift from solving tasks to owning systems and influencing direction
-- 🧭 **Choosing depth vs. breadth** — when to specialise in distributed systems, AI integration, cloud, or backend engineering
-- 📐 **Learning to think in systems** — design trade-offs, CAP theorem, event-driven vs. request-driven, and when each matters
-- 📄 **Building a visible engineering profile** — GitHub presence, technical writing, conference talks, and community work
-- 🏢 **Preparing for principal/architect interviews** — system design rounds, trade-off articulation, and leadership conversations
-- 🌱 **Early-career developers** — how to go deep on core CS while staying relevant in a fast-moving industry
+### 🙌 I can help with
 
-### 🔧 Tech Consultancy
+- 🧒 **Children in government schools** — computer classes, from first clicks to first code
+- 👩‍🏫 **Teachers in government schools** — teaching with smart boards and AI tools
+- 🏛️ **Government offices** — practical AI for public-sector staff
+- ❤️ **People who help the needy** — computers and AI for NGOs and volunteers
 
-I consult on:
-
-- 🏗️ **System & API Architecture** — microservices, event-driven design, domain modeling, API gateway patterns
-- 🤖 **AI-Implemented Systems** — integrating LLMs and agentic AI into production architectures as reliable, maintainable components
-- 🔗 **Distributed Systems** — Kafka, Redis, Couchbase, eventual consistency, and supply-chain-grade reliability
-- ☁️ **Cloud-Native Engineering** — AWS, Docker, Kubernetes, CICD pipelines built for teams shipping at pace
-- 📐 **Engineering Culture** — code review standards, SDLC maturity, architectural decision records, and engineering principles
-
-> 🎤 Also: corporate training, speaking engagements, and a fresher bootcamp for cracking interviews. Details on [my consulting page](https://simplymanas.github.io/simplymanas/consulting.html).
+Always free, for government schools and offices, and for groups that help people in need. Details on [my Giving back page](https://simplymanas.github.io/simplymanas/giving-back.html).
 
 > 📫 **Get in touch:** [simplymanas@gmail.com](mailto:simplymanas@gmail.com) · [Website](https://simplymanas.github.io/simplymanas/) · [LinkedIn](https://www.linkedin.com/in/simplymanas-in/) · [about.me](https://about.me/simplymanas)
 
