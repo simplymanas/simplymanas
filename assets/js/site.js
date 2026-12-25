@@ -109,7 +109,7 @@
       el("div", { class: "drawer-inner" }, [
         el("div", { class: "drawer-top" }, [
           el("img", { class: "drawer-avatar", src: "assets/img/avatar-256.jpg", alt: "", width: "52", height: "52" }),
-          el("p", { class: "drawer-name" }, [el("span", { class: "script", id: "drawer-title", text: "Manas Dash" }), el("span", { class: "drawer-role", text: "Software architect · Bangalore" })]),
+          el("p", { class: "drawer-name" }, [el("span", { class: "script", id: "drawer-title", text: "Manas Dash" }), el("span", { class: "drawer-role", text: "Engineering leader · Bangalore" })]),
           el("button", { type: "button", class: "icon-btn drawer-close", "aria-label": "Close menu", onclick: closeDrawer }, [svgPath("M5 5l14 14M19 5L5 19", 22, { stroke: 1.8 })])
         ]),
         el("nav", { "aria-label": "All pages" }, [navList]),
