@@ -29,11 +29,13 @@ const TYPES = {
 function serve() {
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    // Like GitHub Pages: the site also lives under /simplymanas/, and a missing page gets 404.html.
+    if (p === "/simplymanas" || p.startsWith("/simplymanas/")) p = p.slice("/simplymanas".length) || "/";
     if (p.endsWith("/")) p += "index.html";
     const file = path.join(ROOT, p);
     if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-      res.writeHead(404, { "Content-Type": "text/plain" });
-      return res.end("Not found");
+      res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+      return fs.createReadStream(path.join(ROOT, "404.html")).pipe(res);
     }
     res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
     fs.createReadStream(file).pipe(res);
