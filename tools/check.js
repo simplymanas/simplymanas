@@ -43,6 +43,7 @@ for (const file of pages) {
   }
 
   if (REDIRECTS.includes(file)) continue;
+  if (!html.includes('<p class="foot-views">Views are my own')) fail(file, "missing the \"Views are my own\" footer note");
   if (NOINDEX.includes(file)) {
     if (!/<meta name="robots" content="noindex">/.test(html)) fail(file, "must be noindex");
     continue;
