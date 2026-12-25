@@ -157,6 +157,14 @@
       if (p) $("mm-list").appendChild(el("li", null, [el("a", { href: p.url, target: "_blank", rel: "noopener", text: p.title }), el("span", { class: "muted", text: " · dev.to, " + p.date.slice(0, 4) })]));
     });
     $("mm-list").appendChild(el("li", null, [el("a", { href: ST.mindMaps.url, target: "_blank", rel: "noopener", text: "All my mind maps on GitHub" }), el("span", { class: "muted", text: " · SOLID, software design and more" })]));
+    var U = window.UNSPLASH;
+    if (U && $("unsplash-grid")) U.photos.forEach(function (ph) {
+      var base = "assets/img/unsplash/" + ph.id;
+      $("unsplash-grid").appendChild(el("li", null, [el("a", { href: "https://unsplash.com/photos/" + ph.id, target: "_blank", rel: "noopener", "aria-label": "On Unsplash: " + ph.alt }, [
+        el("img", { src: base + "-480.webp", srcset: base + "-480.webp 480w, " + base + "-960.webp 960w", sizes: "(max-width: 560px) 46vw, (max-width: 860px) 46vw, 30vw",
+          alt: "", width: String(ph.w), height: String(ph.h), loading: "lazy", decoding: "async" })
+      ])]));
+    });
   }
 
   /* ---------- About ---------- */

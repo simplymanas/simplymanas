@@ -517,6 +517,35 @@ window.PHOTOS = [
   { src: "assets/img/photos/horse.webp", title: "Untitled", url: "https://500px.com/photo/nUBJlApVHNv" }
 ];
 
+/* Photos on Unsplash: unsplash.com/@simplymanas. Originals in img/; web copies in
+   assets/img/unsplash/<id>-480.webp and -960.webp. Each links to unsplash.com/photos/<id>. */
+window.UNSPLASH = {
+  url: "https://unsplash.com/@simplymanas",
+  photos: [
+    { id: "6Wicq1bGEPk", alt: "A river winding between wooded hills under grey clouds", w: 480, h: 270 },
+    { id: "8C6Eah8Jz8s", alt: "Round hay bales in a harvested field under a blue sky with white clouds", w: 480, h: 270 },
+    { id: "jifeS8f6TNk", alt: "A suspension bridge across a green river, with boats moored below the cliffs", w: 480, h: 222 },
+    { id: "dJvSUNwnAiY", alt: "The sun low over a bay, small boats silhouetted on the water", w: 480, h: 222 },
+    { id: "4SLmuCvTeXA", alt: "Pink dahlias in full bloom", w: 480, h: 216 },
+    { id: "jWH9cbEu5K4", alt: "The blue prow of a fishing boat with an anchor, on a sandy beach", w: 480, h: 216 },
+    { id: "wNtGbfM-1CA", alt: "A narrow road running through moorland hills under a cloudy sky", w: 480, h: 270 },
+    { id: "OwOG3g8GnYU", alt: "Magenta and orange zinnias in a flower garden", w: 480, h: 216 },
+    { id: "xipvzCyv4VQ", alt: "Sunlight breaking through mist among trees beside a road", w: 480, h: 216 },
+    { id: "gSFlIhnUOoc", alt: "A calm, misty lake with small boats moored under an overhanging branch", w: 480, h: 216 },
+    { id: "qGFtxMYP7SY", alt: "An aerial view of a reservoir beside fields and a town", w: 480, h: 270 },
+    { id: "qZekgExqLWA", alt: "Cattle walking along a road lined with green trees", w: 480, h: 216 },
+    { id: "qhAy4spACaI", alt: "A street dog looking sideways in front of a wire fence", w: 480, h: 216 },
+    { id: "7kBV3iFzzDU", alt: "White and pink cosmos flowers in long grass, a bee on one of them", w: 480, h: 216 },
+    { id: "BMvWSaSQ_5s", alt: "An orange zinnia beside white daisies", w: 480, h: 216 },
+    { id: "jwdrvUryRv4", alt: "A heavy cloudy sky over a rocky beach", w: 480, h: 270 },
+    { id: "gq6yQ5chR1c", alt: "A fallen tree trunk lying across a green forest floor", w: 480, h: 216 },
+    { id: "PZYJ6qnQ2mI", alt: "Monkeys sitting on rocks in thick fog", w: 480, h: 216 },
+    { id: "JfT3FwMY_TQ", alt: "Pink and purple crown flowers among broad green leaves", w: 480, h: 216 },
+    { id: "IVseJ-bYTgI", alt: "A bare tree silhouetted against a stormy sky", w: 480, h: 216 },
+    { id: "1dNI8Aptqok", alt: "A pile of flaky, layered pastries at a sweet shop", w: 480, h: 270 }
+  ]
+};
+
 /* About me. Facts come from the GitHub profile README and about.me. */
 window.ABOUT = {
   intro: [
