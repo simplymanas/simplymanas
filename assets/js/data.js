@@ -636,6 +636,11 @@ window.GIVING = {
       lead: "For charities, shelters, trusts and community groups.",
       items: ["Spreadsheets and forms for donors, volunteers and records", "Free tools that save hours each week", "Simple automation and AI, used responsibly"] }
   ],
+  soon: {
+    name: "Career guidance and mentorship",
+    lead: "Free one-to-one guidance for students and engineers finding their way. I’m shaping it now.",
+    hints: ["Choosing a path", "Your first interviews", "Growing into bigger roles"]
+  },
   rules: [
     { title: "Always free", text: "No fees and no paid work of any kind." },
     { title: "In my own time", text: "Outside working hours, and separate from my day job." },

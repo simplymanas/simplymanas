@@ -94,6 +94,13 @@
         el("p", { class: "help-cta" }, [el("a", { class: "link", href: "mailto:" + window.SITE.email + "?subject=" + encodeURIComponent("Free class: " + h.who) }, ["Ask for this class"])])
       ]));
     });
+    if (G.soon) $("soon").appendChild(el("div", { class: "soon-card" }, [
+      el("p", { class: "soon-badge" }, [el("span", { class: "soon-spark", "aria-hidden": "true", text: "✦" }), "Coming soon"]),
+      el("h3", { class: "help-name", text: G.soon.name }),
+      el("p", { class: "help-lead", text: G.soon.lead }),
+      el("ul", { class: "soon-hints", "aria-label": "What it will cover" }, G.soon.hints.map(function (t) { return el("li", { text: t }); })),
+      el("p", { class: "help-cta" }, [el("a", { class: "link", href: "mailto:" + window.SITE.email + "?subject=" + encodeURIComponent("Mentorship: tell me when it opens") }, ["Tell me when it opens"])])
+    ]));
     G.rules.forEach(function (r, n) {
       $("rules").appendChild(el("li", null, [
         el("span", { class: "rule-n", "aria-hidden": "true", text: "0" + (n + 1) }),
