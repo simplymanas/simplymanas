@@ -12,7 +12,7 @@
   // Featured project
   var featured = window.PROJECTS.filter(function (p) { return p.featured; })[0];
   var fHost = document.getElementById("featured");
-  if (fHost && featured) fHost.appendChild(S.featureCard(featured, "h2"));
+  if (fHost && featured) fHost.appendChild(S.featureCard(featured, "h2", true));
 
   // Selected writing: three flagship pieces
   var picks = document.getElementById("selected");

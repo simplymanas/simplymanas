@@ -109,7 +109,7 @@
       el("div", { class: "drawer-inner" }, [
         el("div", { class: "drawer-top" }, [
           el("img", { class: "drawer-avatar", src: "assets/img/avatar-256.jpg", alt: "", width: "52", height: "52" }),
-          el("p", { class: "drawer-name" }, [el("span", { class: "script", id: "drawer-title", text: "Manas Dash" }), el("span", { class: "drawer-role", text: "Engineering leader · Bangalore" })]),
+          el("p", { class: "drawer-name" }, [el("span", { class: "script", id: "drawer-title", text: "Manas Dash" }), el("span", { class: "drawer-role", text: "Engineering leader · Bengaluru" })]),
           el("button", { type: "button", class: "icon-btn drawer-close", "aria-label": "Close menu", onclick: closeDrawer }, [svgPath("M5 5l14 14M19 5L5 19", 22, { stroke: 1.8 })])
         ]),
         el("nav", { "aria-label": "All pages" }, [navList]),
@@ -284,13 +284,22 @@
   function more(href, text, ext) {
     return el("a", { class: "more", href: href, target: ext ? "_blank" : null, rel: ext ? "noopener" : null }, [text + " ", el("span", { "aria-hidden": "true", text: "→" })]);
   }
-  function featureCard(p, headingTag) {
+  // Pull requests, rounded down to the ten below so the claim stays true between weekly refreshes.
+  function prsFor(p) {
+    var n = STATS.prs && STATS.prs[p.repo];
+    if (typeof n !== "number") n = p.prs || 0;
+    return n % 10 === 0 ? String(n) : Math.floor(n / 10) * 10 + "+";
+  }
+  function point(t, p) {
+    if (typeof t === "string") return el("li", { text: t });
+    return el("li", null, [el("b", { text: t.b + ": " }), t.t.replace("{prs}", prsFor(p))]);
+  }
+  // compact: the home page shows one button and two links; the Open source page shows them all.
+  function featureCard(p, headingTag, compact) {
     var gh = "https://github.com/simplymanas/" + p.repo;
     var version = STATS.npm && STATS.npm[p.npm];
-    var meta = [];
-    if (version) meta.push("v" + version + " on npm");
-    meta.push(starsFor(p) + " GitHub stars");
-    meta.push("MIT licence");
+    var meta = ["MIT licence"];
+    if (version) meta.push("Latest: v" + version);
     return el("article", { class: "feature" }, [
       el("a", { class: "feature-shot", href: p.site || gh, target: "_blank", rel: "noopener", "aria-label": p.name + " website" }, [
         el("img", { src: p.img, srcset: p.imgLarge ? p.img + " 900w, " + p.imgLarge + " 1440w" : null, sizes: "(max-width: 860px) 92vw, 50vw", alt: p.imgAlt, width: "900", height: "538", loading: "lazy", decoding: "async" })
@@ -299,9 +308,13 @@
         el("p", { class: "feature-kicker", text: "Featured project" }),
         el(headingTag || "h2", { class: "feature-name" }, [el("a", { href: gh, target: "_blank", rel: "noopener" }, [p.name])]),
         el("p", { class: "feature-tag", text: p.tagline }),
-        el("ul", { class: "feature-points" }, (p.points || []).map(function (t) { return el("li", { text: t }); })),
+        el("ul", { class: "feature-points" }, (p.points || []).map(function (t) { return point(t, p); })),
         p.extra ? el("p", { class: "proj-cmd" }, [el("code", { text: p.extra })]) : null,
-        el("p", { class: "feature-links" }, [
+        compact ? el("p", { class: "feature-links is-compact" }, [
+          el("a", { class: "btn", href: p.site || gh, target: "_blank", rel: "noopener" }, [p.site ? "Docs and demo" : "GitHub"]),
+          p.site ? more(gh, "GitHub", true) : null,
+          p.npm ? more("https://www.npmjs.com/package/" + p.npm, "npm", true) : null
+        ]) : el("p", { class: "feature-links" }, [
           p.site ? more(p.site, "Website and docs", true) : null,
           more(gh, "GitHub", true),
           p.npm ? more("https://www.npmjs.com/package/" + p.npm, "npm", true) : null,
@@ -309,7 +322,7 @@
           p.video ? more(p.video, "Watch the demo", true) : null,
           p.caseStudy ? more(p.caseStudy, "Read the case study") : null
         ]),
-        el("p", { class: "feature-meta", text: meta.join(" · ") + ", as of " + statsDate() })
+        el("p", { class: "feature-meta", text: meta.join(" · ") })
       ])
     ]);
   }
@@ -349,7 +362,7 @@
   loadQuote();
   analytics();
   Array.prototype.forEach.call(document.querySelectorAll("[data-open-menu]"), function (b) { b.addEventListener("click", openDrawer); });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-slider]"), function (h) { slider(h, window.PHOTOS); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-slider]"), function (h) { slider(h, h.getAttribute("data-slider") === "home" ? window.PHOTOS.filter(function (x) { return x.home; }) : window.PHOTOS); });
 
   window.Site = { el: el, icon: icon, svgPath: svgPath, longDate: longDate, copyText: copyText, hrefFor: hrefFor, openDrawer: openDrawer,
     more: more, featureCard: featureCard, starsFor: starsFor, statsDate: statsDate };

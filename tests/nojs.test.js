@@ -2,7 +2,7 @@
 module.exports = async ({ browser, base, check, data }) => {
   const posts = data.POSTS.length;
   const expect = {
-    index: { ".bar-nav a": data.NAV.filter((n) => n.top).length, "#featured .feature": 1, "#selected .pick": data.SITE.flagship.length, "#beyond-cards .beyond-card": 2, ".slide": data.PHOTOS.length, ".cta .btn": 2, ".hero-actions a": 3 },
+    index: { ".bar-nav a": data.NAV.filter((n) => n.top).length, "#featured .feature": 1, "#selected .pick": data.SITE.flagship.length, "#beyond-cards .beyond-card": 2, ".slide": data.PHOTOS.filter((p) => p.home).length, "#featured .feature-links a": 3, ".cta .btn": 2, ".hero-actions a": 3 },
     work: { "#case-mcp .case-list li": 7, "#stack h3": data.ABOUT.stack.length, "#facts div": data.ABOUT.facts.length },
     blog: { "#blog-list .entry": posts, ".year-head": 2, ".reco a": 2 },
     collection: { ".post": posts, ".sec": data.SECTIONS.length, ".spine": posts },

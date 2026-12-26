@@ -8,7 +8,7 @@ const NETWORK_NOISE = /api\.github\.com|quotable|kurokeita|ytimg|ERR_|status of 
 
 module.exports = async ({ browser, base, check, data }) => {
   const posts = data.POSTS.length;
-  const photos = data.PHOTOS.length;
+  const allPhotos = data.PHOTOS.length, homePhotos = data.PHOTOS.filter((p) => p.home).length;
   const navCount = data.NAV_EXTRA.length + data.NAV.length;
   const profiles = data.PROFILES.length;
 
@@ -91,6 +91,7 @@ module.exports = async ({ browser, base, check, data }) => {
 
       // Slider
       if (await page.locator("[data-slider]").count()) {
+        const photos = name === "index" ? homePhotos : allPhotos;
         const n = await page.locator(".slide").count();
         check(n === photos, `${tag} slider has ${n} of ${photos} photos`);
         await page.locator(".slider").scrollIntoViewIfNeeded();
@@ -117,7 +118,12 @@ module.exports = async ({ browser, base, check, data }) => {
         check((await page.locator(".hero-line").textContent()).includes("Bringing AI into production"), `${tag} positioning headline`);
         const featured = data.PROJECTS.find((p) => p.featured);
         check((await page.locator("#featured .feature-name").textContent()) === featured.name, `${tag} featured project`);
-        check(/v\d+\.\d+\.\d+ on npm · \d+ GitHub stars/.test(await page.locator("#featured .feature-meta").textContent()), `${tag} dated project signals`);
+        const meta = await page.locator("#featured .feature-meta").textContent();
+        check(/^MIT licence · Latest: v\d+\.\d+\.\d+$/.test(meta), `${tag} project meta without stars or dates: ${meta}`);
+        const flinks = await page.locator("#featured .feature-links a").allTextContents();
+        check(flinks.length === 3 && (await page.locator("#featured .feature-links .btn").count()) === 1, `${tag} featured: one button, two links (${flinks.length})`);
+        const ftext = await page.locator("#featured .feature").textContent();
+        check(!/\{prs\}|20\d\d\)|as of/.test(ftext), `${tag} featured card has no placeholders or day stamps`);
         check((await page.locator("#selected .pick").count()) === data.SITE.flagship.length, `${tag} selected pieces`);
         check((await page.locator("#beyond-cards .beyond-card").count()) === 2, `${tag} 2 beyond-work cards`);
         check((await page.locator("#selected .tag").first().getAttribute("href")).startsWith("collection.html?s="), `${tag} tags link to My collection`);

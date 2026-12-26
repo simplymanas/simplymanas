@@ -7,7 +7,7 @@ on:
     branches: [master]
     paths: ["assets/js/data.js", "assets/js/site.js", "assets/js/home.js", "assets/js/pages.js", "assets/js/app.js", "*.html", "tools/**"]
   schedule:
-    - cron: "0 3 * * 1"   # Mondays: refresh star counts and the npm version
+    - cron: "0 3 * * 1"   # Mondays: refresh star counts, pull-request counts and the npm version
   workflow_dispatch:
 
 permissions:
