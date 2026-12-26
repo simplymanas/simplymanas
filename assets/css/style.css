@@ -885,3 +885,8 @@ p code, li code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; f
 .class-stats li:nth-child(3) { border-left-color: var(--green); }
 .class-stats strong { font-size: clamp(28px, 3.6vw, 44px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
 .class-stats span { margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+/* Home: the featured project gets one button and two plain links. */
+.feature-links.is-compact { align-items: center; gap: 8px 22px; margin-top: 14px; }
+.feature-points b { color: var(--ink); font-weight: 600; }
+.feature-links.is-compact + .feature-meta { margin-top: 12px; }

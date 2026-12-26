@@ -504,17 +504,17 @@ window.NAV_EXTRA = [
   { id: "home", name: "Home", href: "index.html" }
 ];
 
-/* Photo slider: my own photos from 500px.com/simplymanas (camera watermarks cropped). */
+/* Photo slider: my own photos from 500px.com/simplymanas (camera watermarks cropped). `home` marks the five on the home page. */
 window.PHOTOS = [
-  { src: "assets/img/photos/sunset.webp", title: "Sunset near Lake", url: "https://500px.com/photo/rypIArlE14Q" },
-  { src: "assets/img/photos/deep-breath.webp", title: "Deep breath", url: "https://500px.com/photo/l2LnmUETIkO" },
-  { src: "assets/img/photos/white-for-me.webp", title: "White for me", url: "https://500px.com/photo/0cqSPeZwdfJ" },
+  { src: "assets/img/photos/sunset.webp", title: "Sunset near Lake", home: true, url: "https://500px.com/photo/rypIArlE14Q" },
+  { src: "assets/img/photos/deep-breath.webp", title: "Deep breath", home: true, url: "https://500px.com/photo/l2LnmUETIkO" },
+  { src: "assets/img/photos/white-for-me.webp", title: "White for me", home: true, url: "https://500px.com/photo/0cqSPeZwdfJ" },
   { src: "assets/img/photos/colors.webp", title: "Colors", url: "https://500px.com/photo/BkQyQHIC3a4" },
   { src: "assets/img/photos/tesco-bengaluru.webp", title: "Tesco Bengaluru", url: "https://500px.com/photo/DrmQOPa3hTF" },
-  { src: "assets/img/photos/cloud.webp", title: "Cloud", url: "https://500px.com/photo/58HKC58qqAQ" },
+  { src: "assets/img/photos/cloud.webp", title: "Cloud", home: true, url: "https://500px.com/photo/58HKC58qqAQ" },
   { src: "assets/img/photos/flowers.webp", title: "Flowers", url: "https://500px.com/photo/zwyJ09ASHuy" },
-  { src: "assets/img/photos/imperial.webp", title: "Imperial", url: "https://500px.com/photo/vScIoZRvr8h" },
-  { src: "assets/img/photos/horse.webp", title: "Untitled", url: "https://500px.com/photo/nUBJlApVHNv" }
+  { src: "assets/img/photos/imperial.webp", title: "Imperial", home: true, url: "https://500px.com/photo/vScIoZRvr8h" },
+  { src: "assets/img/photos/horse.webp", title: "Horse and storm clouds", url: "https://500px.com/photo/nUBJlApVHNv" }
 ];
 
 /* Photos on Unsplash: unsplash.com/@simplymanas. Originals in img/; web copies in
@@ -549,7 +549,7 @@ window.UNSPLASH = {
 /* About me. Facts come from the GitHub profile README and about.me. */
 window.ABOUT = {
   intro: [
-    "I’m Manas Dash, a software development manager at Tesco Technology in Bangalore, where I lead a pricing engineering team. I’ve spent 21 years building software hands-on.",
+    "I’m Manas Dash, a software development manager at Tesco Technology in Bengaluru, where I lead a pricing engineering team. I’ve spent 21 years building software hands-on.",
     "My foundation is core computer science: distributed systems, event-driven architecture, API design and system thinking. I’ve spent two decades building systems that are resilient, observable and maintainable at retail scale, serving millions of customers.",
     "AI is a capability I apply through that craft, not instead of it. I’m not training models. I integrate LLMs into production pipelines, design agentic workflows, and make conversational AI a reliable part of distributed systems, the same way Kafka or Redis earn their place."
   ],
@@ -557,7 +557,7 @@ window.ABOUT = {
   facts: [
     { label: "Experience", value: "21 years" },
     { label: "Work", value: "Tesco Technology" },
-    { label: "Based in", value: "Bangalore, India" },
+    { label: "Based in", value: "Bengaluru, India" },
     { label: "Education", value: "MCA" }
   ],
   beyond: [
@@ -576,7 +576,7 @@ window.ABOUT = {
     "Leading a pricing engineering team at Tesco Technology: retail-scale distributed systems and AI-implemented solutions.",
     "MCP Master Tester, an open-source testing tool for MCP servers, in my own time.",
     "Writing about AI integration patterns, agentic workflows and LLMs in production.",
-    "Volunteering at Bommenahalli VLPS, a government school near Bangalore, where I have taught computers to 65 children across all five classes since 2025."
+    "Volunteering at Bommenahalli VLPS, a government school near Bengaluru, where I have taught computers to 65 children across all five classes since 2025."
   ],
   stack: [
     { group: "Core", items: ["Java", "Python", "Spring", "Linux", "Git"] },
@@ -594,14 +594,16 @@ window.PROJECTS = [
     npm: "mcp-master-tester", scorecard: "https://simplymanas.github.io/mcp-master-tester/scorecard.html", video: "https://www.youtube.com/watch?v=wU5H3hoSfCc", caseStudy: "work.html#case-mcp",
     img: "assets/img/mcp-master-tester-900.webp", imgLarge: "assets/img/mcp-master-tester.webp",
     imgAlt: "MCP Master Tester connected to the MCP reference server: the tool list, a form for the echo tool, its result and the live protocol log",
-    tagline: "Test any MCP server. Inspect tools, validate behaviour and catch problems before integration.",
+    tagline: "Test any MCP server before integration. Inspect tools, validate behaviour and catch breaking changes automatically.",
     text: "A local web UI to run any MCP server’s tools, plus lint with a token budget, a smoke test, a breaking-change diff, tool-selection evals and a registry check for CI.",
+    // {prs} is the pull-request count from assets/js/stats.js, refreshed every week.
     points: [
-      "Every tool gets a form built from its schema, and every JSON-RPC message is shown.",
-      "The same lint and smoke test run from the command line and as a GitHub Action.",
-      "One dependency: 22 MB installed, against 100 MB for MCP Inspector (measured 25 Dec 2026).",
-      "100 pull requests so far, 7 merged from 6 outside contributors (26 Dec 2026)."
+      { b: "Auto-generated forms", t: "Every tool gets an interactive form built from its schema, with a live JSON-RPC log." },
+      { b: "CI ready", t: "The same lint and smoke test run from the command line or as a GitHub Action." },
+      { b: "Lightweight", t: "One dependency, 22 MB installed (MCP Inspector: 100 MB)." },
+      { b: "Active development", t: "{prs} pull requests, with merged work from outside contributors." }
     ],
+    prs: 100,
     extra: "npx mcp-master-tester" },
   { repo: "mind-maps", name: "Mind maps", stars: 88, text: "Notes as mind maps, from articles, trainings and books: SOLID, software design and more. “When you read it later, you will thank yourself.”" },
   { repo: "TechInterviews", name: "TechInterviews", stars: 10, site: "https://simplymanas.github.io/TechInterviews/", text: "Frequently asked questions and reading lists for tech interviews." },
