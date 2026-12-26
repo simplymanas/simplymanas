@@ -7,7 +7,7 @@ module.exports = async ({ browser, base, check, data }) => {
     blog: { "#blog-list .entry": posts, ".year-head": 2, ".reco a": 2 },
     collection: { ".post": posts, ".sec": data.SECTIONS.length, ".spine": posts },
     opensource: { ".proj": data.PROJECTS.length, "#stars-note": 1, ".feature-meta": 1 },
-    "giving-back": { ".help-card": data.GIVING.help.length, "#rules li": data.GIVING.rules.length, ".soon-card .soon-hints li": data.GIVING.soon.hints.length, "a.vid-card[href$='.mp4']": 1, ".class-links a": 2 },
+    "giving-back": { ".help-card": data.GIVING.help.length, "#rules li": data.GIVING.rules.length, ".soon-card .soon-hints li": data.GIVING.soon.hints.length, "a.vid-card[href$='.mp4']": 1, ".class-links a": 2, ".class-stats li": 3, ".give-kn [lang='kn']": 1 },
     storytelling: { ".episode": data.STORIES.techTales.episodes.length, "#videos li": data.STORIES.videos.length, ".slide": data.PHOTOS.length, "#unsplash-grid a": data.UNSPLASH.photos.length, "#unsplash-grid img[loading=lazy][width][height]": data.UNSPLASH.photos.length },
     about: { "#about-text p": 1, "#beyond li": data.ABOUT.beyond.length }
   };

@@ -874,3 +874,14 @@ p code, li code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; f
   .soon-hints { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; margin-top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .soon-spark { animation: none; } }
+
+/* Giving back: Kannada welcome line, and the numbers from the classroom. */
+.give-kn { margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.give-kn [lang="kn"] { font-family: "Noto Sans Kannada", "Kannada Sangam MN", "Tunga", var(--font); font-size: clamp(17px, 1.7vw, 21px); font-weight: 600; color: var(--red); line-height: 1.5; }
+.give-kn-en { font-size: 14px; color: var(--muted); }
+.class-stats { list-style: none; margin: 6px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px clamp(14px, 3vw, 28px); }
+.class-stats li { display: flex; flex-direction: column; padding-left: clamp(10px, 1.4vw, 14px); border-left: 3px solid var(--red); }
+.class-stats li:nth-child(2) { border-left-color: var(--yellow); }
+.class-stats li:nth-child(3) { border-left-color: var(--green); }
+.class-stats strong { font-size: clamp(28px, 3.6vw, 44px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.class-stats span { margin-top: 4px; font-size: 14px; color: var(--muted); }

@@ -576,7 +576,7 @@ window.ABOUT = {
     "Leading a pricing engineering team at Tesco Technology: retail-scale distributed systems and AI-implemented solutions.",
     "MCP Master Tester, an open-source testing tool for MCP servers, in my own time.",
     "Writing about AI integration patterns, agentic workflows and LLMs in production.",
-    "Volunteering at Bommenahalli VLPS, a government school near Bangalore, where I teach computers to all five classes."
+    "Volunteering at Bommenahalli VLPS, a government school near Bangalore, where I have taught computers to 65 children across all five classes since 2025."
   ],
   stack: [
     { group: "Core", items: ["Java", "Python", "Spring", "Linux", "Git"] },
