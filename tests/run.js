@@ -8,6 +8,8 @@
     npm test -- collection   run only files whose name contains "collection"
     VERBOSE=1 npm test       also list the checks that pass
 
+  Every check is listed and explained in tests/CHECKS.md.
+
   Serves the repo on a free local port and runs each test file in headless
   Chromium. Expected counts come from assets/js/data.js (plus the imported posts),
   so adding a post or a project does not break the tests.
