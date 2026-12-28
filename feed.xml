@@ -6,7 +6,15 @@
     <atom:link href="https://simplymanas.github.io/simplymanas/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Software development manager at Tesco Technology, 21 years in software. I write about AI in real systems, MCP, system design and the habits that make good engineers.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Every gap in your spec is a decision your coding agent makes for you</title>
+      <link>https://dev.to/simplymanas/every-gap-in-your-spec-is-a-decision-your-coding-agent-makes-for-you-59gp</link>
+      <guid isPermaLink="false">simplymanas-auto-every-gap-in-your-spec-is-a-decision-your-coding</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>AI in systems</category>
+      <description>Every gap in your spec is a decision. If you don't make it, your coding agent will, and it won't tell... (dev.to)</description>
+    </item>
     <item>
       <title>I read the AI rules of 29 top GitHub repos. Here’s who will accept your AI-assisted pull request.</title>
       <link>https://medium.com/simplymanas/i-read-the-ai-rules-of-29-top-github-repos-heres-who-will-accept-your-ai-assisted-pull-request-fafd53c51cee</link>
