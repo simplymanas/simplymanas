@@ -3,6 +3,7 @@ window.STATS = {
   "updated": "2027-01-01",
   "stars": {
     "mcp-master-tester": 7,
+    "tech-lead-shelf": 0,
     "spec-driven-autoscaler": 0,
     "mind-maps": 89,
     "TechInterviews": 10,

@@ -663,6 +663,7 @@ window.PROJECTS = [
     ],
     prs: 100,
     extra: "npx mcp-master-tester" },
+  { repo: "tech-lead-shelf", name: "The tech lead's shelf", stars: 0, site: "https://simplymanas.github.io/tech-lead-shelf/", text: "30 engineering posts from the teams who lived them, for SDE-3s, tech leads and managers. Each has a summary, three takeaways and a question for your team, plus tech news refreshed every 6 hours." },
   { repo: "spec-driven-autoscaler", name: "spec-driven-autoscaler", stars: 0, text: "A worked spec-driven example: spec, design doc, 15 Cucumber scenarios, 5 property tests, and a CI guard that stops agents editing tests." },
   { repo: "mind-maps", name: "Mind maps", stars: 88, text: "Notes as mind maps, from articles, trainings and books: SOLID, software design and more. “When you read it later, you will thank yourself.”" },
   { repo: "TechInterviews", name: "TechInterviews", stars: 10, site: "https://simplymanas.github.io/TechInterviews/", text: "Frequently asked questions and reading lists for tech interviews." },
