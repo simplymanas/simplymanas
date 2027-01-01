@@ -4,6 +4,9 @@ const SIZES = [{ w: 380, h: 820 }, { w: 720, h: 1000 }, { w: 1366, h: 900 }];
 const FOOTER_ICONS = 10; // FOOT in site.js
 
 // Requests to outside services can fail in CI; the scripts fall back, so ignore those errors.
+// A count box holds the number plus hidden " (… pieces)" text for screen readers; take the number.
+const num = (t) => +((String(t).match(/\d+/) || [NaN])[0]);
+
 const NETWORK_NOISE = /api\.github\.com|quotable|kurokeita|ytimg|ERR_|status of 4|status of 5/;
 
 module.exports = async ({ browser, base, check, data }) => {
@@ -78,6 +81,8 @@ module.exports = async ({ browser, base, check, data }) => {
         check(d.nav === navCount && d.prof === profiles && d.icons === profiles, `${tag} menu has ${navCount} pages and ${profiles} profiles (${d.nav}, ${d.prof}, icons ${d.icons})`);
         check(d.focus && d.exp === "true", `${tag} focus moves into menu, aria-expanded true`);
         check(name === "work" ? d.cur === "Work" : d.cur === "Home", `${tag} current page marked in menu (${d.cur})`);
+        const menuCounts = (await page.locator(".drawer-nav .dn-name .count").allInnerTexts()).map(num);
+        check(menuCounts.length === 2 && menuCounts.every((n) => n === posts), `${tag} menu shows ${posts} beside Writing and My collection (${menuCounts.join(", ")})`);
         await page.keyboard.press("Escape");
         await page.waitForTimeout(300);
         const after = await page.evaluate(() => ({ open: document.getElementById("drawer").open, f: document.activeElement.id, lock: document.documentElement.classList.contains("drawer-open") }));
@@ -125,6 +130,7 @@ module.exports = async ({ browser, base, check, data }) => {
         const ftext = await page.locator("#featured .feature").textContent();
         check(!/\{prs\}|20\d\d\)|as of/.test(ftext), `${tag} featured card has no placeholders or day stamps`);
         check((await page.locator("#selected .pick").count()) === data.SITE.flagship.length, `${tag} selected pieces`);
+        check(num(await page.locator(".all-link .count").innerText()) === posts, `${tag} All writing link shows the count of ${posts}`);
         check((await page.locator("#beyond-cards .beyond-card").count()) === 2, `${tag} 2 beyond-work cards`);
         check((await page.locator("#selected .tag").first().getAttribute("href")).startsWith("collection.html?s="), `${tag} tags link to My collection`);
         check(await page.evaluate(() => { const i = document.querySelector(".hello-photo"); return i.complete && i.naturalWidth > 0; }), `${tag} avatar loads`);
@@ -144,10 +150,14 @@ module.exports = async ({ browser, base, check, data }) => {
         check((await page.locator("#case-mcp .case-list li").count()) === 8, `${tag} case study sections`);
       }
       if (name === "blog") {
-        const e = await page.locator("#blog-list .entry").count(), y = await page.locator(".year-head").allTextContents();
+        const e = await page.locator("#blog-list .entry").count(), y = await page.locator(".year-head .year").allTextContents();
         check(e === posts, `${tag} ${e} of ${posts} entries`);
         check(y.length >= 2 && y[0] > y[1], `${tag} grouped by year ${y.join(", ")}`);
         check(await page.locator(".reco a[href*='tech-lead-shelf']").count() === 2, `${tag} recommends The tech lead's shelf`);
+        const total = await page.locator("#blog-count .count").innerText();
+        check(num(total) === posts, `${tag} count box shows ${num(total)} of ${posts} pieces`);
+        const perYear = (await page.locator(".year-head .count").allInnerTexts()).map(num);
+        check(perYear.length === y.length && perYear.reduce((a, b) => a + b, 0) === posts, `${tag} year counts add up to ${posts} (${perYear.join("+")})`);
       }
       if (name === "opensource") {
         check((await page.locator(".proj").count()) === data.PROJECTS.length, `${tag} ${data.PROJECTS.length} projects`);

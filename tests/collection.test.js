@@ -21,6 +21,9 @@ module.exports = async ({ browser, base, check, data }) => {
     check(overflow, `${tag} no sideways page scroll`);
     const counts = await page.evaluate(() => ({ spines: document.querySelectorAll(".spine").length, posts: document.querySelectorAll(".post").length, secs: document.querySelectorAll(".sec").length }));
     check(counts.spines === N && counts.posts === N && counts.secs === data.SECTIONS.length, `${tag} renders ${N} spines, ${N} posts, ${data.SECTIONS.length} sections (${JSON.stringify(counts)})`);
+    const tabCounts = await page.evaluate(() => [...document.querySelectorAll(".tab")].map((t) => [t.dataset.sec, +t.querySelector(".count").innerText.match(/\d+/)[0]]));
+    const wantTabs = [["all", N]].concat(data.SECTIONS.map((s) => [s.id, data.POSTS.filter((p) => p.section === s.id).length]));
+    check(JSON.stringify(tabCounts) === JSON.stringify(wantTabs), `${tag} each topic tab shows its count (${tabCounts.map((t) => t.join(" ")).join(", ")})`);
 
     const small = await page.evaluate(() => {
       const out = [];

@@ -89,12 +89,19 @@
     bar.appendChild(btn);
   }
 
+  /* ---------- Count badge: a number in a small box, e.g. the number of articles ---------- */
+  // Screen readers hear "26 pieces"; everyone else sees the boxed number.
+  function countBox(n, noun) {
+    return el("span", { class: "count" }, [el("span", { class: "vh", text: " (" }), String(n), el("span", { class: "vh", text: " " + noun + ")" })]);
+  }
+  function postCount() { return (window.POSTS || []).length; }
+
   /* ---------- Right-side menu (pages + Elsewhere) ---------- */
   function buildDrawer() {
     var pages = EXTRA.concat(NAV);
     var navList = el("ul", { class: "drawer-nav" }, pages.map(function (n) {
       return el("li", null, [el("a", { href: n.href, "aria-current": n.id === page ? "page" : null }, [
-        el("span", { class: "dn-name", text: n.name }),
+        el("span", { class: "dn-name" }, [n.name, n.count === "posts" && postCount() ? countBox(postCount(), "pieces") : null]),
         n.blurb ? el("span", { class: "dn-blurb", text: n.blurb }) : null
       ])]);
     }));
@@ -330,6 +337,7 @@
   // Parts marked data-pre hold a build-time snapshot (tools/prerender.js) for crawlers
   // and slow connections. Clear them so the scripts render live content in their place.
   Array.prototype.forEach.call(document.querySelectorAll("[data-pre]"), function (n) { n.textContent = ""; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-count="posts"]'), function (n) { if (postCount()) n.appendChild(countBox(postCount(), "pieces")); });
   Array.prototype.forEach.call(document.querySelectorAll(".year"), function (n) { n.textContent = new Date().getFullYear(); });
   /* ---------- Analytics: GoatCounter, no cookies. Off until SITE.goatcounter is set. ---------- */
   function analytics() {
@@ -365,5 +373,5 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-slider]"), function (h) { slider(h, h.getAttribute("data-slider") === "home" ? window.PHOTOS.filter(function (x) { return x.home; }) : window.PHOTOS); });
 
   window.Site = { el: el, icon: icon, svgPath: svgPath, longDate: longDate, copyText: copyText, hrefFor: hrefFor, openDrawer: openDrawer,
-    more: more, featureCard: featureCard, starsFor: starsFor, statsDate: statsDate };
+    more: more, countBox: countBox, featureCard: featureCard, starsFor: starsFor, statsDate: statsDate };
 })();

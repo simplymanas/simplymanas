@@ -42,10 +42,17 @@
     var posts = window.POSTS.map(function (p, i) { return { p: p, i: i }; })
       .sort(function (a, b) { return b.p.date.localeCompare(a.p.date) || a.i - b.i; }).map(function (x) { return x.p; });
     var host = $("blog-list"), year = null;
-    $("blog-count").textContent = posts.length + " pieces since " + posts[posts.length - 1].date.slice(0, 4);
+    var perYear = {};
+    posts.forEach(function (p) { var y = p.date.slice(0, 4); perYear[y] = (perYear[y] || 0) + 1; });
+    var bc = $("blog-count");
+    bc.appendChild(S.countBox(posts.length, "pieces"));
+    bc.appendChild(document.createTextNode(" pieces since " + posts[posts.length - 1].date.slice(0, 4)));
     posts.forEach(function (p) {
       var y = p.date.slice(0, 4);
-      if (y !== year) { year = y; host.appendChild(el("h2", { class: "year-head", text: y })); }
+      if (y !== year) {
+        year = y;
+        host.appendChild(el("h2", { class: "year-head" }, [el("span", { class: "year", text: y }), S.countBox(perYear[y], perYear[y] === 1 ? "piece" : "pieces")]));
+      }
       var s = secById[p.section], verb = p.source === "YouTube" ? "Watch" : "Read";
       host.appendChild(el("article", { class: "entry" }, [
         el("p", { class: "entry-date" }, [el("time", { datetime: p.date, text: longDate(p.date) })]),
