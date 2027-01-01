@@ -549,8 +549,8 @@ window.POSTS = [
 /* Site menu. The first six appear in the top bar on wide screens; all appear in the side menu. */
 window.NAV = [
   { id: "work", name: "Work", href: "work.html", top: true, blurb: "What I do, how I think about architecture, and a case study." },
-  { id: "blog", name: "Writing", href: "blog.html", top: true, blurb: "Articles and videos, newest first." },
-  { id: "collection", name: "My collection", href: "collection.html", blurb: "Every piece with a summary, to read and keep track of." },
+  { id: "blog", name: "Writing", href: "blog.html", top: true, count: "posts", blurb: "Articles and videos, newest first." },
+  { id: "collection", name: "My collection", href: "collection.html", count: "posts", blurb: "Every piece with a summary, to read and keep track of." },
   { id: "opensource", name: "Open source", href: "opensource.html", top: true, blurb: "MCP Master Tester and the other tools I build in the open." },
   { id: "giving", name: "Giving back", href: "giving-back.html", top: true, blurb: "Free computer and AI classes for government schools and offices, and for people who help those in need." },
   { id: "storytelling", name: "Storytelling", href: "storytelling.html", blurb: "Tech Tales comics, Back to Basics visuals, videos and photos." },

@@ -149,9 +149,8 @@
     [{ id: "all", name: "All" }].concat(SECTIONS).forEach(function (s) {
       tabs.appendChild(el("button", {
         type: "button", class: "tab", "data-sec": s.id, "aria-pressed": s.id === state.section ? "true" : "false",
-        text: s.name,
         onclick: function () { state.section = s.id; render(); }
-      }));
+      }, [s.name, window.Site.countBox(s.id === "all" ? POSTS.length : POSTS.filter(function (p) { return p.section === s.id; }).length, "pieces")]));
     });
     var role = $("role");
     role.appendChild(el("option", { value: "all", text: "For everyone" }));
