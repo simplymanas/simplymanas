@@ -4,28 +4,7 @@
   section, summary and takeaways, copy it into POSTS; it then drops out of this file.
   To hide one, add its URL to SITE.autoImport.ignore.
 */
-window.AUTO_POSTS = [
-  {
-    "id": "auto-every-gap-in-your-spec-is-a-decision-your-coding",
-    "section": "ai",
-    "source": "dev.to",
-    "date": "2026-12-28",
-    "short": "Every gap in",
-    "title": "Every gap in your spec is a decision your coding agent makes for you",
-    "url": "https://dev.to/simplymanas/every-gap-in-your-spec-is-a-decision-your-coding-agent-makes-for-you-59gp",
-    "roles": [
-      "engineer",
-      "senior",
-      "architect",
-      "lead"
-    ],
-    "why": "Every gap in your spec is a decision. If you don't make it, your coding agent will, and it won't tell...",
-    "gist": null,
-    "takeaways": [],
-    "ask": null,
-    "imported": true
-  }
-];
+window.AUTO_POSTS = [];
 (function () {
   var seen = {};
   window.POSTS.forEach(function (p) { seen[p.url] = true; });
