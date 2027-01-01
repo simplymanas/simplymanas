@@ -14,3 +14,4 @@ window.ICONS = {
  "mail": "M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5 7.8 6.1L19.8 6H4.2ZM20 7.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.9V18h16V7.9Z",
  "dzone": "M4 3h7.5c5 0 8.5 3.6 8.5 9s-3.5 9-8.5 9H4V3Zm3 3v12h4.3c3.2 0 5.6-2.4 5.6-6s-2.4-6-5.6-6H7Z"
 };
+window.ICONS.systemdesignlab = window.ICONS.youtube;

@@ -6,14 +6,30 @@
     <atom:link href="https://simplymanas.github.io/simplymanas/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Software development manager at Tesco Technology, 21 years in software. I write about AI in real systems, MCP, system design and the habits that make good engineers.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Your Cucumber suite is half an AI spec. Here’s the other half.</title>
+      <link>https://dev.to/simplymanas/your-cucumber-suite-is-half-an-ai-spec-heres-the-other-half-4aif</link>
+      <guid isPermaLink="false">simplymanas-sdd-cucumber-half</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <category>AI in systems</category>
+      <description>Part 2 of the series. Feature files already hold the rules and examples; a short spec.md next to them holds what Gherkin can’t: non-goals, valid inputs, rules that hold for every input, constraints and who may change what. Comes with a runnable project. (dev.to)</description>
+    </item>
+    <item>
+      <title>From spec to green build: a spec-driven project, one document at a time</title>
+      <link>https://medium.com/simplymanas/from-spec-to-green-build-a-spec-driven-project-one-document-at-a-time-0566f3008de8</link>
+      <guid isPermaLink="false">simplymanas-sdd-design-doc</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <category>AI in systems</category>
+      <description>One autoscaler rule taken from a spec through a design doc, tasks and Gherkin scenarios to code, with a CI check that every rule has a test. Then the code is broken on purpose: all 15 scenarios pass with one bug, and a property test catches it. (Medium)</description>
+    </item>
     <item>
       <title>Every gap in your spec is a decision your coding agent makes for you</title>
       <link>https://dev.to/simplymanas/every-gap-in-your-spec-is-a-decision-your-coding-agent-makes-for-you-59gp</link>
-      <guid isPermaLink="false">simplymanas-auto-every-gap-in-your-spec-is-a-decision-your-coding</guid>
+      <guid isPermaLink="false">simplymanas-sdd-every-gap</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
       <category>AI in systems</category>
-      <description>Every gap in your spec is a decision. If you don't make it, your coding agent will, and it won't tell... (dev.to)</description>
+      <description>Part 1 of a series on spec-driven development. It walks through the nine parts of a one-page spec, from non-goals and tie-breaks to properties and a change policy, says what goes wrong without each, and ends with a template to copy. (dev.to)</description>
     </item>
     <item>
       <title>I read the AI rules of 29 top GitHub repos. Here’s who will accept your AI-assisted pull request.</title>

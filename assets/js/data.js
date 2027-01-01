@@ -16,9 +16,9 @@ window.SITE = {
   tagline:
     "Software development manager at Tesco Technology, 21 years in software. I write about AI in real systems, MCP, system design and the habits that make good engineers.",
   email: "simplymanas@gmail.com",
-  updated: "2026-12-24",
+  updated: "2027-01-01",
   // Three pieces to lead with on the home page.
-  flagship: ["harness-engineering", "mcp-78-servers", "how-upi-works"],
+  flagship: ["sdd-every-gap", "mcp-78-servers", "how-upi-works"],
   // GoatCounter site code for visitor counts (no cookies). Sign up free at
   // https://www.goatcounter.com, choose a code, and put it here, e.g. "simplymanas".
   // Leave empty to turn analytics off.
@@ -71,6 +71,63 @@ window.ROLES = [
 
 window.POSTS = [
   /* ---------- AI in systems ---------- */
+  {
+    id: "sdd-every-gap",
+    section: "ai",
+    source: "dev.to",
+    date: "2026-12-28",
+    short: "Spec gaps",
+    title: "Every gap in your spec is a decision your coding agent makes for you",
+    url: "https://dev.to/simplymanas/every-gap-in-your-spec-is-a-decision-your-coding-agent-makes-for-you-59gp",
+    roles: ["engineer", "senior", "architect", "lead"],
+    why: "Leave a case unsaid and the agent picks an answer, perhaps a different one after the next refactor, and never tells you.",
+    gist:
+      "Part 1 of a series on spec-driven development. It walks through the nine parts of a one-page spec, from non-goals and tie-breaks to properties and a change policy, says what goes wrong without each, and ends with a template to copy.",
+    takeaways: [
+      "Give every rule an ID and an example, so scenarios and tests can point back to it.",
+      "Write tie-breaks down: when two rules both match, say which one wins.",
+      "State the “always” and “never” rules as properties; they become tests that search for inputs you didn’t imagine."
+    ],
+    ask: "Which case in our last feature did the code decide because the spec didn’t?"
+  },
+  {
+    id: "sdd-cucumber-half",
+    section: "ai",
+    source: "dev.to",
+    date: "2027-01-01",
+    short: "BDD + SDD",
+    title: "Your Cucumber suite is half an AI spec. Here’s the other half.",
+    url: "https://dev.to/simplymanas/your-cucumber-suite-is-half-an-ai-spec-heres-the-other-half-4aif",
+    roles: ["engineer", "senior", "architect"],
+    why: "If your team already writes Gherkin, you’ve been doing half of spec-driven development for years.",
+    gist:
+      "Part 2 of the series. Feature files already hold the rules and examples; a short spec.md next to them holds what Gherkin can’t: non-goals, valid inputs, rules that hold for every input, constraints and who may change what. Comes with a runnable project.",
+    takeaways: [
+      "Keep your feature files, add a spec.md for the rest, and tag scenarios with rule IDs.",
+      "Without await, a fast-check property test shows a green tick and never runs.",
+      "Break your code on purpose and watch the right test fail. If a test has never failed, you don’t know that it can."
+    ],
+    ask: "Which of our scenarios would still pass if the code were wrong?"
+  },
+  {
+    id: "sdd-design-doc",
+    section: "ai",
+    source: "Medium",
+    date: "2027-01-01",
+    short: "Spec to build",
+    title: "From spec to green build: a spec-driven project, one document at a time",
+    url: "https://medium.com/simplymanas/from-spec-to-green-build-a-spec-driven-project-one-document-at-a-time-0566f3008de8",
+    roles: ["senior", "architect", "lead"],
+    why: "The boring middle of spec-driven development: the documents a team would actually review, and which mistake each one stops.",
+    gist:
+      "One autoscaler rule taken from a spec through a design doc, tasks and Gherkin scenarios to code, with a CI check that every rule has a test. Then the code is broken on purpose: all 15 scenarios pass with one bug, and a property test catches it.",
+    takeaways: [
+      "Write the rejected alternatives down, so nobody, person or agent, proposes them again.",
+      "Each layer caught a bug the others missed: examples, properties and the traceability check.",
+      "Start with one rule people argue about, and keep the spec to a page."
+    ],
+    ask: "What does our design doc say we rejected, and why?"
+  },
   {
     id: "harness-engineering",
     section: "ai",
@@ -562,7 +619,7 @@ window.ABOUT = {
   ],
   beyond: [
     "I take photos on my phone and share them on 500px and Unsplash.",
-    "I post short travel videos on YouTube, from Pondicherry and Yelagiri to Prayagraj and Scotland.",
+    "I post short travel videos on YouTube, from Pondicherry and Yelagiri to Prayagraj and Scotland, and tech explainers, demos and recaps on The System Design Lab.",
     "I take notes as mind maps, and share them as #MindMapMondays.",
     "Ikigai: happiness is the destination. Sharing is the vehicle."
   ],
@@ -575,6 +632,7 @@ window.ABOUT = {
   now: [
     "Leading a pricing engineering team at Tesco Technology: retail-scale distributed systems and AI-implemented solutions.",
     "MCP Master Tester, an open-source testing tool for MCP servers, in my own time.",
+    "Writing a series on spec-driven development with coding agents, with a runnable example repo.",
     "Writing about AI integration patterns, agentic workflows and LLMs in production.",
     "Volunteering at Bommenahalli VLPS, a government school near Bengaluru, where I have taught computers to 65 children across all five classes since 2025."
   ],
@@ -605,6 +663,7 @@ window.PROJECTS = [
     ],
     prs: 100,
     extra: "npx mcp-master-tester" },
+  { repo: "spec-driven-autoscaler", name: "spec-driven-autoscaler", stars: 0, text: "A worked spec-driven example: spec, design doc, 15 Cucumber scenarios, 5 property tests, and a CI guard that stops agents editing tests." },
   { repo: "mind-maps", name: "Mind maps", stars: 88, text: "Notes as mind maps, from articles, trainings and books: SOLID, software design and more. “When you read it later, you will thank yourself.”" },
   { repo: "TechInterviews", name: "TechInterviews", stars: 10, site: "https://simplymanas.github.io/TechInterviews/", text: "Frequently asked questions and reading lists for tech interviews." },
   { repo: "stateless-mcp-demo", name: "stateless-mcp-demo", stars: 0, text: "One MCP tool call across two server instances behind a round-robin load balancer, under the 2026-07-28 spec, plus a UTCP example." },
@@ -673,6 +732,8 @@ window.STORIES = {
     ]
   },
   videos: [
+    { id: "oqrBVXyP3zY", title: "Tech in 2026: 13 numbers you can’t miss", date: "2026-12-31", kind: "Recap" },
+    { id: "XXQ25jPZsh0", title: "MCP Master Tester: the complete setup guide", date: "2026-11-15", kind: "Guide" },
     { id: "wU5H3hoSfCc", title: "MCP Master Tester: Test Any MCP Server in One Command", date: "2026-10-18", kind: "Demo" },
     { id: "PMjZxF5PW2M", title: "217M jobs are boarding, 128M cancelled: where jobs go by 2032", date: "2026-12-13", kind: "Short" },
     { id: "DbECj6Yui8Y", title: "Sunrise at Puducherry", date: "2025-10-06", kind: "Travel" },
@@ -695,9 +756,10 @@ window.PROFILES = [
   { id: "linkedin", name: "LinkedIn", handle: "simplymanas-in", url: "https://www.linkedin.com/in/simplymanas-in/", what: "Career, posts and #MindMapMondays", group: "work" },
   { id: "github", name: "GitHub", handle: "simplymanas", url: "https://github.com/simplymanas", what: "Open source, MCP Master Tester, mind maps", group: "work" },
   { id: "dzone", name: "DZone", handle: "Manas Dash · Core", url: "https://dzone.com/authors/simplymanas", what: "Long-form articles on AI, data and craft", group: "writing" },
-  { id: "medium", name: "Medium", handle: "simplymanas", url: "https://medium.com/simplymanas", what: "MCP research, system design guides", group: "writing" },
-  { id: "devto", name: "DEV", handle: "simplymanas", url: "https://dev.to/simplymanas", what: "Notes, mind maps and the MCP scorecard", group: "writing" },
+  { id: "medium", name: "Medium", handle: "simplymanas", url: "https://medium.com/simplymanas", what: "MCP research, system design guides, spec-driven development", group: "writing" },
+  { id: "devto", name: "DEV", handle: "simplymanas", url: "https://dev.to/simplymanas", what: "Notes, mind maps, the MCP scorecard and the spec-driven series", group: "writing" },
   { id: "youtube", name: "YouTube", handle: "@simplymanas-in", url: "https://www.youtube.com/@simplymanas-in", what: "Shorts, demos and travel", group: "social" },
+  { id: "systemdesignlab", name: "The System Design Lab", handle: "@TheSystemDesignLab", url: "https://www.youtube.com/@TheSystemDesignLab", what: "Tech explainers, demos and recaps", group: "social" },
   { id: "x", name: "X", handle: "@simplymanas", url: "https://x.com/simplymanas", what: "Quick thoughts", group: "social" },
   { id: "instagram", name: "Instagram", handle: "@simplymanas", url: "https://www.instagram.com/simplymanas/", what: "Thoughtful living, simplified", group: "social" },
   { id: "facebook", name: "Facebook", handle: "simplymanas", url: "https://www.facebook.com/simplymanas", what: "Friends and family", group: "social" },
